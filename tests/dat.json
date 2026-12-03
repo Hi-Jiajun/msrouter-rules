@@ -83,7 +83,7 @@
   ],
   "geoip_cases": [
     { "key": "cn", "ip": "223.5.5.5", "expect": "in" },
-    { "key": "cn", "ip": "1.0.1.1", "expect": "in" },
+    { "key": "cn", "ip": "119.29.29.29", "expect": "in" },
     { "key": "cn", "ip": "8.8.8.8", "expect": "out" },
     { "key": "netflix", "ip": "45.57.0.1", "expect": "in" },
     { "key": "netflix", "ip": "2a00:86c0::1", "expect": "in" },
