@@ -29,7 +29,7 @@
   "encrypted-dns": 2508,
   "ld-ecmp-cdn": 45,
   "ld-wan2-bulk": 18,
-  "ld-nat1-direct": 18,
+  "ld-nat1-direct": 10,
   "telegram-ip": 7,
   "netflix-ip": 16
 }

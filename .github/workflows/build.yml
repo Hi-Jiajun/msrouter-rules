@@ -11,7 +11,7 @@ on:
 # 钉死版本：不同日期的 .srs 必须能装进同一个客户端，不能今天 1.14 明天 1.15
 env:
   TZ: Asia/Shanghai
-  SING_BOX_VERSION: v1.14.4
+  SING_BOX_VERSION: v1.14.7
   KEEP_RELEASES: 30
 
 # 串行化同分支构建与 Release 发布，避免 schedule 与轨 2 push 并发踩踏同一 latest 资产

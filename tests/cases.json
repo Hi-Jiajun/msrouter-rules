@@ -648,5 +648,20 @@
     "domain": "discord.media",
     "set": "ld-nat1-direct",
     "expect": "out"
+  },
+  {
+    "domain": "stun.playstation.net",
+    "set": "ld-nat1-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "tailscale.com",
+    "set": "ld-nat1-direct",
+    "expect": "out"
+  },
+  {
+    "domain": "xboxlive.com",
+    "set": "ld-nat1-direct",
+    "expect": "out"
   }
 ]

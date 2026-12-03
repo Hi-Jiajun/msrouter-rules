@@ -229,6 +229,23 @@ export function parseClashListText(text) {
   return out;
 }
 
+/**
+ * Compute deterministic aggregate SHA256 over all compiled rule artifacts (.dat + .srs),
+ * completely ignoring volatile fields like `generated_at` or `sing_box` version banners.
+ */
+export function computeArtifactsHash(manifest) {
+  const dat = manifest?.dat || {};
+  const rs = manifest?.rule_sets || {};
+  const lines = [
+    `dat:geosite:${dat.geosite?.sha256 || ''}`,
+    `dat:geoip:${dat.geoip?.sha256 || ''}`,
+  ];
+  for (const tag of Object.keys(rs).sort()) {
+    lines.push(`srs:${tag}:${rs[tag]?.srs_sha256 || ''}`);
+  }
+  return crypto.createHash('sha256').update(lines.join('\n') + '\n').digest('hex');
+}
+
 // ── 上游适配器：返回 blank() 形状的集合 ──────────────────────────
 const adapters = {
   'singbox-json': (up, cat, file) => {
@@ -636,6 +653,7 @@ async function main() {
   }
 
   manifest.tests = { pass, fail };
+  manifest.artifacts_sha256 = computeArtifactsHash(manifest);
   fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   log(`\n断言 ${pass} 通过 / ${fail} 失败`);
   if (fail || thin || datFail) process.exit(1);

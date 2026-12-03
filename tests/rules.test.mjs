@@ -10,6 +10,7 @@ import {
   aggregateCidrs,
   stripInlineComment,
   parseClashListText,
+  computeArtifactsHash,
 } from '../tools/build.mjs';
 import { decodeGeoSiteList, matchDomain } from '../tools/dat.mjs';
 
@@ -310,4 +311,89 @@ test('contract: ROUTING-P1 speedtest precision, STUN fakeip-filter & ld-* orthog
       }
     }
   }
+
+  // 4) Stage A [P2-4]: ld-* orthogonality vs OxiDNS Stage 3 (apple/microsoft mixed proxy) & Stage 4 (gray-zone FakeIP).
+  //    - ld-nat1-direct MUST have 100% entries guaranteed real-IP in Stage 2.0/2a/2c static direct sets (zero Stage 3/4 hijack!).
+  //    - ld-ecmp-cdn & ld-wan2-bulk MUST NOT hit Stage 3 without prior Stage 2 direct protection, and any Stage 4 dual-homed
+  //      entry MUST be explicitly allowlisted (e.g. ooklaserver.net / akamaized.net in ld-ecmp-cdn).
+  const staticDirectAll = ['private', 'fakeip-filter', 'force-direct', 'direct-extra', 'cn-domains'].map(loadDistRule);
+  const stage3MixedSets = ['apple', 'microsoft'].map(loadDistRule);
+  const STAGE4_DUAL_HOMED_ALLOWLIST = {
+    'ld-ecmp-cdn': new Set([
+      'ooklaserver.net',
+      'akamaized.net',
+      'atum.hac.lp1.d4c.nintendo.net',
+      'ubisoftconnect.com',
+    ]),
+    'ld-wan2-bulk': new Set(['alipan.net']),
+    'ld-nat1-direct': new Set(),
+  };
+
+  for (const prunedRoot of [
+    'tailscale.com', 'tailscale.io', 'zerotier.com', 'parsec.app',
+    'xboxlive.com', 'playstation.net', 'nintendo.net', 'riotgames.com',
+    'pvp.net', 'battle.net', 'ea.com', 'ubisoft.com', 'ubisoftconnect.com', 'epicgames.com',
+  ]) {
+    assert.equal(
+      matchesDomainSets(prunedRoot, [ldNat1], true),
+      false,
+      `${prunedRoot} must not remain in ld-nat1-direct (would be hijacked to FakeIP in OxiDNS Stage 3/4)`,
+    );
+  }
+  for (const alignedStun of ['stun.l.google.com', 'stun.playstation.net', 'stun.chat.bilibili.com', 'steamserver.net', 'ts.net']) {
+    assert.equal(matchesDomainSets(alignedStun, [ldNat1], true), true, `${alignedStun} must be present in ld-nat1-direct`);
+  }
+
+  for (const [ldTag, ldSet] of [['ld-ecmp-cdn', ldEcmp], ['ld-wan2-bulk', ldWan2], ['ld-nat1-direct', ldNat1]]) {
+    const allow = STAGE4_DUAL_HOMED_ALLOWLIST[ldTag];
+    for (const entry of [...ldSet.domain, ...ldSet.domain_suffix]) {
+      const coveredByStaticDirect = matchesDomainSets(entry, staticDirectAll, true);
+      if (coveredByStaticDirect) continue;
+      assert.equal(
+        matchesDomainSets(entry, stage3MixedSets, true),
+        false,
+        `${ldTag} entry ${entry} is hijacked by OxiDNS Stage 3 (apple/microsoft) to FakeIP`,
+      );
+      assert.equal(
+        allow.has(entry),
+        true,
+        `${ldTag} entry ${entry} falls through to OxiDNS Stage 4 gray-zone without explicit dual-homed allowlist`,
+      );
+    }
+  }
+});
+
+test('unit: computeArtifactsHash is invariant to volatile generated_at / sing_box metadata', () => {
+  const m1 = {
+    generated_at: '2026-12-02T04:00:00.000Z',
+    sing_box: 'sing-box version 1.14.4',
+    dat: {
+      geosite: { sha256: 'a'.repeat(64) },
+      geoip: { sha256: 'b'.repeat(64) },
+    },
+    rule_sets: {
+      'z-set': { srs_sha256: 'c'.repeat(64) },
+      'a-set': { srs_sha256: 'd'.repeat(64) },
+    },
+  };
+  const m2 = {
+    generated_at: '2026-12-03T04:00:00.000Z',
+    sing_box: 'sing-box version 1.14.7',
+    dat: {
+      geosite: { sha256: 'a'.repeat(64) },
+      geoip: { sha256: 'b'.repeat(64) },
+    },
+    rule_sets: {
+      'a-set': { srs_sha256: 'd'.repeat(64) },
+      'z-set': { srs_sha256: 'c'.repeat(64) },
+    },
+  };
+  const m3 = structuredClone(m2);
+  m3.rule_sets['a-set'].srs_sha256 = 'e'.repeat(64);
+
+  assert.equal(computeArtifactsHash(m1), computeArtifactsHash(m2));
+  assert.notEqual(computeArtifactsHash(m1), computeArtifactsHash(m3));
+
+  const distManifest = JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8'));
+  assert.equal(distManifest.artifacts_sha256, computeArtifactsHash(distManifest));
 });

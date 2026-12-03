@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T06:51:38.779Z",
+  "generated_at": "2026-12-03T01:12:43.040Z",
   "sing_box": "sing-box version 1.14.4",
   "rule_sets": {
     "cn-domains": {
@@ -1381,18 +1381,18 @@
         {
           "ref": "local:ld-nat1-direct",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "c3ae3d3d1e5114950152da7abed7027fce1cd54223e5a8d0fb95a7deabe8aab5",
+          "upstream_sha256": "f9abe230121dffdaca4ea392b94b0e21984ccf247242d3ae22649cc07ad1f6eb",
           "counts": {
             "domain": 0,
-            "domain_suffix": 26,
+            "domain_suffix": 14,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 26,
-      "total": 26,
+      "raw_total": 14,
+      "total": 14,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
@@ -1401,10 +1401,10 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 26
+        "domain_suffix": 14
       },
-      "srs_sha256": "e492a82669200e8ea937982b25add779685e5932ca1e862ebf6a70e60a7b45c1",
-      "srs_bytes": 296
+      "srs_sha256": "fb85ab50d781a782ffd20f00db5616d7af0f98bcd03d49bcbc840fc5235f763f",
+      "srs_bytes": 203
     }
   },
   "orthogonality": {
@@ -1415,10 +1415,10 @@
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "c3dc728aea1f662917d84bb560de9d80c3d35336161eab92e57736904638b7b3",
-      "bytes": 2232283,
+      "sha256": "a13184e3b80a4b3018c11fe0eb87a3d3006d4da858eb1ce9ed3cdacfa1d535e5",
+      "bytes": 2232089,
       "entries": 30,
-      "domains": 124022,
+      "domains": 124010,
       "keys": {
         "cn": 110051,
         "private": 25,
@@ -1449,7 +1449,7 @@
         "encrypted-dns": 3581,
         "ld-ecmp-cdn": 70,
         "ld-wan2-bulk": 26,
-        "ld-nat1-direct": 26
+        "ld-nat1-direct": 14
       },
       "by_type": {
         "cn": {
@@ -1573,7 +1573,7 @@
           "domain_suffix": 26
         },
         "ld-nat1-direct": {
-          "domain_suffix": 26
+          "domain_suffix": 14
         }
       },
       "roundtrip": "ok"
@@ -1611,11 +1611,12 @@
     "failed": 0
   },
   "dat_tests": {
-    "pass": 94,
+    "pass": 96,
     "fail": 0
   },
   "tests": {
-    "pass": 130,
+    "pass": 133,
     "fail": 0
-  }
+  },
+  "artifacts_sha256": "ccb1b3acfaf0a784f290160decf200424127a1d8e50635af5f0af3521f756df6"
 }

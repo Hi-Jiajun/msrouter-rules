@@ -10,7 +10,7 @@
     { "key": "fakeip-filter", "min": 40 },
     { "key": "ld-ecmp-cdn", "min": 45 },
     { "key": "ld-wan2-bulk", "min": 18 },
-    { "key": "ld-nat1-direct", "min": 18 }
+    { "key": "ld-nat1-direct", "min": 10 }
   ],
   "geosite_cases": [
     { "key": "cn", "domain": "baidu.com", "expect": "in" },
@@ -70,7 +70,9 @@
     { "key": "ld-wan2-bulk", "domain": "d.pcs.baidu.com", "expect": "in" },
     { "key": "ld-wan2-bulk", "domain": "bucket.myqcloud.com", "expect": "in" },
     { "key": "ld-nat1-direct", "domain": "stun.l.google.com", "expect": "in" },
-    { "key": "ld-nat1-direct", "domain": "tailscale.com", "expect": "in" },
+    { "key": "ld-nat1-direct", "domain": "stun.playstation.net", "expect": "in" },
+    { "key": "ld-nat1-direct", "domain": "tailscale.com", "expect": "out" },
+    { "key": "ld-nat1-direct", "domain": "xboxlive.com", "expect": "out" },
     { "key": "ld-nat1-direct", "domain": "steamcommunity.com", "expect": "out" },
     { "key": "ld-nat1-direct", "domain": "discord.gg", "expect": "out" }
   ],
