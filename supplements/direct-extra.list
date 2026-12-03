@@ -27,6 +27,10 @@ DOMAIN-SUFFIX,steamcontent.com
 DOMAIN-SUFFIX,dl.steam.clngaa.com
 DOMAIN-SUFFIX,st.dl.eccdnx.com
 DOMAIN-SUFFIX,st.dl.bscstorage.net
+DOMAIN-SUFFIX,blzddist1-a.akamaihd.net
+DOMAIN-SUFFIX,blzddistkr1-a.akamaihd.net
+DOMAIN-SUFFIX,origin-a.akamaihd.net
+DOMAIN-SUFFIX,epicgames-download1.akamaized.net
 
 # 测速门户与国内测速站（直连定位本地节点；严禁收录 ooklaserver.net / fast.com / speed.cloudflare.com，留给 Stage 4 按节点真实 IP 分流）
 DOMAIN-SUFFIX,speedtest.net

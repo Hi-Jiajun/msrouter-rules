@@ -246,6 +246,310 @@ export function computeArtifactsHash(manifest) {
   return crypto.createHash('sha256').update(lines.join('\n') + '\n').digest('hex');
 }
 
+export const OXIDNS_DIRECT_GUARD_TAGS = Object.freeze([
+  'private',
+  'fakeip-filter',
+  'force-direct',
+  'direct-extra',
+]);
+
+export const OXIDNS_PROXY_PURE_17_TAGS = Object.freeze([
+  'ai', 'google', 'github', 'youtube', 'telegram',
+  'netflix', 'disney', 'hbo', 'hulu', 'primevideo', 'appletv',
+  'tiktok', 'twitter', 'facebook', 'instagram', 'spotify', 'paypal',
+]);
+
+export const OXIDNS_PURE_AND_FORCE_PROXY_TAGS = Object.freeze([
+  ...OXIDNS_PROXY_PURE_17_TAGS,
+  'force-proxy',
+]);
+
+export const LANDSCAPE_PHYSICAL_LD_TAGS = Object.freeze([
+  'ld-ecmp-cdn',
+  'ld-wan2-bulk',
+  'ld-nat1-direct',
+]);
+
+// Explicitly audited dual-homed shared CDN streaming subdomain allowlist in ld-ecmp-cdn.
+// Only these 7 exact streaming entries (`type:domain`) under `akamaized.net` may receive
+// Stage 2b FakeIP (`index 100 -> sing-box`); any unreviewed 8th `*.akamaized.net` proxy
+// entry or `domain_keyword` immediately fails the orthogonality gate.
+export const AUDITED_SHARED_CDN_PROXY_ALLOWLIST = Object.freeze({
+  'ld-ecmp-cdn': Object.freeze({
+    'akamaized.net': Object.freeze([
+      'domain:live-mediashield-ava-hulustream-com.akamaized.net',
+      'domain_suffix:abematv.akamaized.net',
+      'domain_suffix:hboasialive.akamaized.net',
+      'domain_suffix:hbogoprod-vod.akamaized.net',
+      'domain_suffix:hsprepack.akamaized.net',
+      'domain_suffix:linear-abematv.akamaized.net',
+      'domain_suffix:vod-abematv.akamaized.net',
+    ]),
+  }),
+});
+
+const MULTI_LABEL_PUBLIC_SUFFIXES = new Set([
+  'com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn', 'ac.cn',
+  'co.jp', 'ne.jp', 'or.jp', 'co.uk', 'org.uk', 'com.hk', 'com.tw',
+]);
+
+function extractRegistrableLabel(domain) {
+  const labels = String(domain || '').toLowerCase().split('.').filter(Boolean);
+  if (labels.length < 2) return null;
+  const lastTwo = `${labels[labels.length - 2]}.${labels[labels.length - 1]}`;
+  const idx = MULTI_LABEL_PUBLIC_SUFFIXES.has(lastTwo) ? labels.length - 3 : labels.length - 2;
+  if (idx < 0) return null;
+  return labels[idx].length >= 4 ? labels[idx] : null;
+}
+
+/**
+ * Return a concrete domain belonging to `ldEntry` (`domain` or `domain_suffix`)
+ * when `kw` (`domain_keyword`) structurally overlaps or spans into `ldEntry`,
+ * or null when `kw` and `ldEntry` are disjoint.
+ */
+export function findKeywordLdWitness(kw, ldEntry, isSuffix) {
+  const normKw = String(kw || '').toLowerCase();
+  const normLd = String(ldEntry || '').toLowerCase();
+  if (!normKw || !normLd) return null;
+
+  if (!isSuffix) {
+    return normLd.includes(normKw) ? normLd : null;
+  }
+
+  if (normLd.includes(normKw)) {
+    return normLd;
+  }
+  if (normKw.includes(normLd)) {
+    if (normKw === normLd || normKw.endsWith(`.${normLd}`)) {
+      return normKw.replace(/^\.+/, '__kw_probe__.');
+    }
+    const cleanKw = normKw.replace(/^\.+|\.+$/g, '') || '__kw_probe__';
+    return `${cleanKw}-edge.${normLd}`;
+  }
+  for (let k = normLd.length; k >= 0; k--) {
+    const dotPref = `.${normLd.slice(0, k)}`;
+    if (normKw.endsWith(dotPref)) {
+      const rawLeft = normKw.slice(0, normKw.length - dotPref.length);
+      const left = rawLeft.replace(/^\.+/, '');
+      return `${left || '__kw_probe__'}.${normLd}`;
+    }
+  }
+  const sld = extractRegistrableLabel(normLd);
+  if (sld && normKw.includes(sld)) {
+    const cleanKw = normKw.replace(/^\.+|\.+$/g, '') || '__kw_probe__';
+    return `${cleanKw}-edge.${normLd}`;
+  }
+  return null;
+}
+
+function normalizeRuleSet(raw) {
+  return {
+    domain: raw?.domain instanceof Set ? raw.domain : new Set(raw?.domain || []),
+    domain_suffix: raw?.domain_suffix instanceof Set ? raw.domain_suffix : new Set(raw?.domain_suffix || []),
+    domain_keyword: raw?.domain_keyword instanceof Set ? raw.domain_keyword : new Set(raw?.domain_keyword || []),
+  };
+}
+
+/** Return the first matching rule descriptor (`domain:x` / `suffix:x` / `keyword:x`) or null. */
+export function findRuleMatchDetail(domain, rs, checkKeyword = true) {
+  const norm = String(domain || '').toLowerCase();
+  if (!norm) return null;
+  if (rs.domain?.has(norm)) return `domain:${norm}`;
+  const parts = norm.split('.');
+  for (let i = 0; i < parts.length; i++) {
+    const suf = parts.slice(i).join('.');
+    if (rs.domain_suffix?.has(suf)) return `suffix:${suf}`;
+  }
+  if (checkKeyword && rs.domain_keyword) {
+    for (const kw of rs.domain_keyword) {
+      if (norm.includes(kw)) return `keyword:${kw}`;
+    }
+  }
+  return null;
+}
+
+/**
+ * Verify cross-layer split-routing orthogonality between Landscape physical routing sets
+ * (`ld-ecmp-cdn`, `ld-wan2-bulk`, `ld-nat1-direct`) and OxiDNS pure-overseas FakeIP sets
+ * (`geosite_proxy_pure` 17 categories + `force-proxy`) guarded by Stage 2 direct allowlists
+ * (`private`, `fakeip-filter`, `force-direct`, `direct-extra`).
+ */
+export function verifyLdCrossLayerOrthogonality(rulesByTag, opts = {}) {
+  const ldTags = opts.ldTags || LANDSCAPE_PHYSICAL_LD_TAGS;
+  const proxyTags = opts.proxyTags || OXIDNS_PURE_AND_FORCE_PROXY_TAGS;
+  const directGuardTags = opts.directGuardTags || OXIDNS_DIRECT_GUARD_TAGS;
+  const auditedAllowlist = opts.auditedSharedCdnProxyAllowlist || AUDITED_SHARED_CDN_PROXY_ALLOWLIST;
+
+  const ldMap = new Map(ldTags.map(t => [t, normalizeRuleSet(rulesByTag[t])]));
+  const proxyMap = new Map(proxyTags.map(t => [t, normalizeRuleSet(rulesByTag[t])]));
+  const guardEntries = directGuardTags.map(t => [t, normalizeRuleSet(rulesByTag[t])]);
+
+  const findGuard = dom => {
+    for (const [gTag, gSet] of guardEntries) {
+      const m = findRuleMatchDetail(dom, gSet, true);
+      if (m) return `${gTag}(${m})`;
+    }
+    return null;
+  };
+
+  const conflicts = [];
+  let checkedEntries = 0;
+  let checkedProxyKeywords = 0;
+  let reverseSharedCdnBypassed = 0;
+
+  for (const [ldTag, ldSet] of ldMap.entries()) {
+    for (const kw of ldSet.domain_keyword) {
+      conflicts.push({
+        kind: 'forbidden_ld_keyword',
+        ldTag,
+        ldRuleType: 'domain_keyword',
+        domain: kw,
+        proxyTag: '*',
+        proxyMatch: `keyword:${kw}`,
+        detail: `${ldTag}(domain_keyword:${kw}) is forbidden in physical routing sets`,
+      });
+    }
+
+    for (const d of ldSet.domain) {
+      checkedEntries++;
+      for (const [pTag, pSet] of proxyMap.entries()) {
+        const pMatch = findRuleMatchDetail(d, pSet, true);
+        if (!pMatch) continue;
+        if (!findGuard(d)) {
+          conflicts.push({
+            kind: 'forward_domain_hijacked',
+            ldTag,
+            ldRuleType: 'domain',
+            domain: d,
+            proxyTag: pTag,
+            proxyMatch: pMatch,
+            detail: `${ldTag}(domain:${d}) hijacked by ${pTag}(${pMatch}) without Stage 2 direct whitelist`,
+          });
+        }
+      }
+    }
+
+    for (const s of ldSet.domain_suffix) {
+      checkedEntries++;
+      const subProbe = `__ld_ortho_probe__.${s}`;
+      for (const [pTag, pSet] of proxyMap.entries()) {
+        const rootHit = findRuleMatchDetail(s, pSet, true);
+        const subHit = findRuleMatchDetail(subProbe, pSet, true);
+        if (!rootHit && !subHit) continue;
+        const rootGuard = rootHit ? findGuard(s) : 'not-hit';
+        const subGuard = subHit ? findGuard(subProbe) : 'not-hit';
+        if (!rootGuard) {
+          conflicts.push({
+            kind: 'forward_suffix_hijacked',
+            ldTag,
+            ldRuleType: 'domain_suffix',
+            domain: s,
+            proxyTag: pTag,
+            proxyMatch: rootHit || subHit,
+            detail: `${ldTag}(domain_suffix:${s}) hijacked by ${pTag}(${rootHit || subHit}) without Stage 2 direct whitelist`,
+          });
+        } else if (!subGuard) {
+          conflicts.push({
+            kind: 'forward_suffix_subtree_unprotected',
+            ldTag,
+            ldRuleType: 'domain_suffix',
+            domain: s,
+            proxyTag: pTag,
+            proxyMatch: subHit || rootHit,
+            detail: `${ldTag}(domain_suffix:${s}) child subdomains hijacked by ${pTag}(${subHit || rootHit}) (Stage 2 direct only guards exact root via ${rootGuard})`,
+          });
+        }
+      }
+    }
+  }
+
+  // Reverse check: ensure no pure-proxy domain, domain_suffix, or domain_keyword
+  // injects an unguarded child domain inside an ld-* set outside the exact audited allowlist.
+  for (const [pTag, pSet] of proxyMap.entries()) {
+    for (const [pType, entries] of [['domain', pSet.domain], ['domain_suffix', pSet.domain_suffix]]) {
+      for (const pDom of entries) {
+        const pSubProbe = pType === 'domain_suffix' ? `__ld_ortho_probe__.${pDom}` : null;
+        for (const [ldTag, ldSet] of ldMap.entries()) {
+          const ldHit = findRuleMatchDetail(pDom, ldSet, true);
+          if (!ldHit) continue;
+          if (ldHit.startsWith('suffix:')) {
+            const matchedRoot = ldHit.slice('suffix:'.length);
+            const allowedEntries = new Set(auditedAllowlist[ldTag]?.[matchedRoot] || []);
+            if (pDom !== matchedRoot && allowedEntries.has(`${pType}:${pDom}`)) {
+              reverseSharedCdnBypassed++;
+              continue;
+            }
+          }
+          const guardedRoot = Boolean(findGuard(pDom));
+          const guardedSub = pSubProbe ? Boolean(findGuard(pSubProbe)) : true;
+          if (!guardedRoot || !guardedSub) {
+            conflicts.push({
+              kind: 'reverse_proxy_child_inside_ld_suffix',
+              ldTag,
+              ldRuleType: ldHit.startsWith('suffix:') ? 'domain_suffix' : 'domain',
+              domain: pDom,
+              proxyTag: pTag,
+              proxyMatch: `${pType}:${pDom}`,
+              detail: `${pTag}(${pType}:${pDom}) intercepts ${ldTag}(${ldHit}) to FakeIP without full Stage 2 direct subtree guard`,
+            });
+          }
+        }
+      }
+    }
+
+    for (const kw of pSet.domain_keyword) {
+      checkedProxyKeywords++;
+      for (const [ldTag, ldSet] of ldMap.entries()) {
+        for (const d of ldSet.domain) {
+          const witness = findKeywordLdWitness(kw, d, false);
+          if (!witness) continue;
+          if (!findGuard(witness)) {
+            conflicts.push({
+              kind: 'reverse_proxy_keyword_intercepts_ld',
+              ldTag,
+              ldRuleType: 'domain',
+              domain: witness,
+              proxyTag: pTag,
+              proxyMatch: `keyword:${kw}`,
+              detail: `${pTag}(keyword:${kw}) intercepts ${ldTag}(domain:${d}) via ${witness} to FakeIP without Stage 2 direct guard`,
+            });
+          }
+        }
+
+        for (const s of ldSet.domain_suffix) {
+          const witness = findKeywordLdWitness(kw, s, true);
+          if (!witness) continue;
+          const guardedRoot = Boolean(findGuard(witness));
+          const guardedSub = Boolean(findGuard(`__ld_ortho_probe__.${witness}`));
+          if (!guardedRoot || !guardedSub) {
+            conflicts.push({
+              kind: 'reverse_proxy_keyword_intercepts_ld',
+              ldTag,
+              ldRuleType: 'domain_suffix',
+              domain: witness,
+              proxyTag: pTag,
+              proxyMatch: `keyword:${kw}`,
+              detail: `${pTag}(keyword:${kw}) intercepts ${ldTag}(suffix:${s}) via ${witness} to FakeIP without full Stage 2 direct subtree guard`,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    ok: conflicts.length === 0,
+    conflicts,
+    stats: {
+      checkedLdTags: ldTags.length,
+      checkedProxyTags: proxyTags.length,
+      checkedEntries,
+      checkedProxyKeywords,
+      reverseSharedCdnBypassed,
+    },
+  };
+}
+
 // ── 上游适配器：返回 blank() 形状的集合 ──────────────────────────
 const adapters = {
   'singbox-json': (up, cat, file) => {
@@ -510,11 +814,30 @@ async function main() {
       }
     }
   }
-  manifest.orthogonality = { checked: true, checked_sets: cnExcludeTags.length, leaks: orthogonalityLeaks.length };
-  if (orthogonalityLeaks.length) {
-    throw new Error(`正交性校验失败（cn-domains 与纯代理分类冲突 ${orthogonalityLeaks.length} 条）: ${orthogonalityLeaks.slice(0, 10).join(', ')}`);
+  // 额外校验 4 [R3-1]：Landscape 物理选路集 ld-{ecmp-cdn,wan2-bulk,nat1-direct} 跨层分流正交门禁
+  // 杜绝任何 ld-* 域名或其子域在未命中 Stage 2 直连白名单的情况下被 OxiDNS 17 类纯代理集 + force-proxy 截胡分配 FakeIP
+  const ldOrtho = verifyLdCrossLayerOrthogonality(builtRules);
+  for (const c of ldOrtho.conflicts) {
+    orthogonalityLeaks.push(`ld-cross-layer[${c.kind}]: ${c.detail}`);
   }
-  log(`  ✓ 正交性门禁通过（cn-domains vs ${cnExcludeTags.length} 个纯代理集未受保护冲突 = 0）`);
+  manifest.orthogonality = {
+    checked: true,
+    checked_sets: cnExcludeTags.length,
+    leaks: orthogonalityLeaks.length,
+    ld_cross_layer: {
+      checked: true,
+      ld_sets: ldOrtho.stats.checkedLdTags,
+      proxy_sets: ldOrtho.stats.checkedProxyTags,
+      checked_entries: ldOrtho.stats.checkedEntries,
+      checked_proxy_keywords: ldOrtho.stats.checkedProxyKeywords,
+      audited_shared_cdn_bypassed: ldOrtho.stats.reverseSharedCdnBypassed,
+      conflicts: ldOrtho.conflicts.length,
+    },
+  };
+  if (orthogonalityLeaks.length) {
+    throw new Error(`正交性校验失败（跨集/跨层冲突 ${orthogonalityLeaks.length} 条）: ${orthogonalityLeaks.slice(0, 10).join(' | ')}`);
+  }
+  log(`  ✓ 正交性门禁通过（cn-domains vs ${cnExcludeTags.length} 个纯代理集 + 3 个 ld-* 跨层分流冲突 = 0）`);
 
   // ── v2ray .dat：geosite.dat / geoip.dat，与 .srs 共用同一份合并结果 ──
   // 类型映射按 v2ray 真实语义（v2fly/domain-list-community 的映射，Landscape 的

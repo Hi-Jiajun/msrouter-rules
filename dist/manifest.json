@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T02:41:56.912Z",
+  "generated_at": "2026-12-03T10:20:46.813Z",
   "sing_box": "sing-box version 1.14.4",
   "rule_sets": {
     "cn-domains": {
@@ -1204,31 +1204,31 @@
         {
           "ref": "local:direct-extra",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "b98ebd4076ca9cff2cad6f19d55f85f5edb8f3ff1bd01d66b767f15caf021360",
+          "upstream_sha256": "93c67f2887aa55567c116e039cf4940ad922c6283143bf5c7983b73fd68f8c3d",
           "counts": {
             "domain": 1,
-            "domain_suffix": 27,
+            "domain_suffix": 31,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 1266,
+      "raw_total": 1270,
       "total": 559,
       "optimization": {
         "denied_entries": 23,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 684,
+        "pruned_domains": 688,
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 302,
-        "domain_suffix": 257
+        "domain": 298,
+        "domain_suffix": 261
       },
-      "srs_sha256": "66dfdde420d64271a4b7752f7a3f5d5fb6b7a9bac3a49faf5f68214ead2611cb",
-      "srs_bytes": 4924
+      "srs_sha256": "a55419155ec7fff3dfae8ac2ad6ada661a97125a7300e21b3dcee6fcd3ce074e",
+      "srs_bytes": 4937
     },
     "fakeip-filter": {
       "sources": [
@@ -1410,12 +1410,21 @@
   "orthogonality": {
     "checked": true,
     "checked_sets": 18,
-    "leaks": 0
+    "leaks": 0,
+    "ld_cross_layer": {
+      "checked": true,
+      "ld_sets": 3,
+      "proxy_sets": 18,
+      "checked_entries": 110,
+      "checked_proxy_keywords": 21,
+      "audited_shared_cdn_bypassed": 7,
+      "conflicts": 0
+    }
   },
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "a13184e3b80a4b3018c11fe0eb87a3d3006d4da858eb1ce9ed3cdacfa1d535e5",
+      "sha256": "5c102b7803c5f8fb849d886437ab85f54467980f2d9896c6e33fee5ca63c151b",
       "bytes": 2232089,
       "entries": 30,
       "domains": 124010,
@@ -1555,8 +1564,8 @@
           "domain": 2
         },
         "direct-extra": {
-          "domain_suffix": 257,
-          "domain": 302
+          "domain_suffix": 261,
+          "domain": 298
         },
         "fakeip-filter": {
           "domain_suffix": 56,
@@ -1618,5 +1627,5 @@
     "pass": 133,
     "fail": 0
   },
-  "artifacts_sha256": "ccb1b3acfaf0a784f290160decf200424127a1d8e50635af5f0af3521f756df6"
+  "artifacts_sha256": "68ee86970630cd6b765e59106f5b71e5f11ee869d31e6fb5f989dd77cca41f62"
 }
