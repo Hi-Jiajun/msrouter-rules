@@ -74,7 +74,11 @@
     { "key": "ld-nat1-direct", "domain": "tailscale.com", "expect": "out" },
     { "key": "ld-nat1-direct", "domain": "xboxlive.com", "expect": "out" },
     { "key": "ld-nat1-direct", "domain": "steamcommunity.com", "expect": "out" },
-    { "key": "ld-nat1-direct", "domain": "discord.gg", "expect": "out" }
+    { "key": "ld-nat1-direct", "domain": "discord.gg", "expect": "out" },
+    { "key": "ld-ecmp-cdn", "domain": "steamserver.net", "expect": "out" },
+    { "key": "ld-ecmp-cdn", "domain": "cm1.steamserver.net", "expect": "out" },
+    { "key": "ld-nat1-direct", "domain": "steamserver.net", "expect": "in" },
+    { "key": "ld-nat1-direct", "domain": "cm1.steamserver.net", "expect": "in" }
   ],
   "geoip_keys": [
     { "key": "cn", "min": 4000 },

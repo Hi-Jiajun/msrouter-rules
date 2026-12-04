@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T10:20:46.813Z",
+  "generated_at": "2026-12-04T08:12:51.989Z",
   "sing_box": "sing-box version 1.14.4",
   "rule_sets": {
     "cn-domains": {
@@ -1321,18 +1321,18 @@
         {
           "ref": "local:ld-ecmp-cdn",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "72f5aa0f08e88622e9ec7efe427d774088c86f53b1c861becd2be9415b32d8a1",
+          "upstream_sha256": "76cf11875c96f686ce2a8f5f513e467ddb92b75cec8b5da28d81bc1405ba63a6",
           "counts": {
             "domain": 0,
-            "domain_suffix": 73,
+            "domain_suffix": 72,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 73,
-      "total": 70,
+      "raw_total": 72,
+      "total": 69,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
@@ -1341,10 +1341,10 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 70
+        "domain_suffix": 69
       },
-      "srs_sha256": "2bda7627736e91c62a5237c8295645d9b621b5e182cf65a9baca3ebcecd823d9",
-      "srs_bytes": 851
+      "srs_sha256": "27fe61e85d196c1f71f676553c8b4fda6ae5a180f4b2f165b8fcf984eff2b5d8",
+      "srs_bytes": 837
     },
     "ld-wan2-bulk": {
       "sources": [
@@ -1415,19 +1415,26 @@
       "checked": true,
       "ld_sets": 3,
       "proxy_sets": 18,
-      "checked_entries": 110,
+      "checked_entries": 109,
       "checked_proxy_keywords": 21,
       "audited_shared_cdn_bypassed": 7,
+      "conflicts": 0
+    },
+    "ld_intra_group": {
+      "checked": true,
+      "ld_sets": 3,
+      "checked_pairs": 3,
+      "checked_entries": 109,
       "conflicts": 0
     }
   },
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "5c102b7803c5f8fb849d886437ab85f54467980f2d9896c6e33fee5ca63c151b",
-      "bytes": 2232089,
+      "sha256": "1ca6e4aae2f87a4f3ddfa6a07177f88b4c0eed1538ddc24aaf610b60b7b76dfc",
+      "bytes": 2232068,
       "entries": 30,
-      "domains": 124010,
+      "domains": 124009,
       "keys": {
         "cn": 110051,
         "private": 25,
@@ -1456,7 +1463,7 @@
         "direct-extra": 559,
         "fakeip-filter": 59,
         "encrypted-dns": 3581,
-        "ld-ecmp-cdn": 70,
+        "ld-ecmp-cdn": 69,
         "ld-wan2-bulk": 26,
         "ld-nat1-direct": 14
       },
@@ -1576,7 +1583,7 @@
           "domain": 10
         },
         "ld-ecmp-cdn": {
-          "domain_suffix": 70
+          "domain_suffix": 69
         },
         "ld-wan2-bulk": {
           "domain_suffix": 26
@@ -1620,12 +1627,12 @@
     "failed": 0
   },
   "dat_tests": {
-    "pass": 96,
+    "pass": 100,
     "fail": 0
   },
   "tests": {
-    "pass": 133,
+    "pass": 137,
     "fail": 0
   },
-  "artifacts_sha256": "68ee86970630cd6b765e59106f5b71e5f11ee869d31e6fb5f989dd77cca41f62"
+  "artifacts_sha256": "708585b5e1c1a81eee1c82f60bbf6489cc4138355e88a9c76624b72f8a516ee3"
 }

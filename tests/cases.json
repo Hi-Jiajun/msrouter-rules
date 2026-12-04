@@ -663,5 +663,25 @@
     "domain": "xboxlive.com",
     "set": "ld-nat1-direct",
     "expect": "out"
+  },
+  {
+    "domain": "steamserver.net",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "cm1.steamserver.net",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "steamserver.net",
+    "set": "ld-nat1-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "cm1.steamserver.net",
+    "set": "ld-nat1-direct",
+    "expect": "in"
   }
 ]

@@ -550,6 +550,192 @@ export function verifyLdCrossLayerOrthogonality(rulesByTag, opts = {}) {
   };
 }
 
+function collectAncestorSuffixes(domain, includeSelf = true) {
+  const parts = String(domain || '').toLowerCase().split('.').filter(Boolean);
+  const out = [];
+  const start = includeSelf ? 0 : 1;
+  for (let i = start; i < parts.length; i++) {
+    out.push(parts.slice(i).join('.'));
+  }
+  return out;
+}
+
+/**
+ * Verify pairwise mutual exclusion among Landscape physical routing sets
+ * (`ld-ecmp-cdn`, `ld-wan2-bulk`, `ld-nat1-direct`), rejecting any exact domain/suffix
+ * duplication or parent-child subdomain tree overlap across groups.
+ */
+export function verifyLdIntraGroupMutualExclusion(rulesByTag, opts = {}) {
+  const ldTags = opts.ldTags || LANDSCAPE_PHYSICAL_LD_TAGS;
+  const ldEntries = ldTags.map(tag => {
+    const norm = normalizeRuleSet(rulesByTag[tag]);
+    return [
+      tag,
+      {
+        domain: new Set([...norm.domain].map(strip).filter(Boolean)),
+        domain_suffix: new Set([...norm.domain_suffix].map(strip).filter(Boolean)),
+        domain_keyword: new Set([...norm.domain_keyword].map(v => String(v || '').toLowerCase()).filter(Boolean)),
+      },
+    ];
+  });
+
+  const conflicts = [];
+  let checkedPairs = 0;
+  let checkedEntries = 0;
+  for (const [, s] of ldEntries) {
+    checkedEntries += s.domain.size + s.domain_suffix.size + s.domain_keyword.size;
+  }
+
+  for (let i = 0; i < ldEntries.length; i++) {
+    const [tagA, setA] = ldEntries[i];
+    for (let j = i + 1; j < ldEntries.length; j++) {
+      const [tagB, setB] = ldEntries[j];
+      checkedPairs++;
+
+      // 1) Exact domain overlap: A.domain ∩ B.domain
+      for (const d of setA.domain) {
+        if (setB.domain.has(d)) {
+          conflicts.push({
+            kind: 'exact_domain_overlap',
+            tagA,
+            ruleA: `domain:${d}`,
+            tagB,
+            ruleB: `domain:${d}`,
+            witness: d,
+            detail: `${tagA}(domain:${d}) overlaps ${tagB}(domain:${d})`,
+          });
+        }
+      }
+
+      // 2) Exact suffix overlap: A.domain_suffix ∩ B.domain_suffix
+      for (const s of setA.domain_suffix) {
+        if (setB.domain_suffix.has(s)) {
+          conflicts.push({
+            kind: 'exact_suffix_overlap',
+            tagA,
+            ruleA: `domain_suffix:${s}`,
+            tagB,
+            ruleB: `domain_suffix:${s}`,
+            witness: s,
+            detail: `${tagA}(domain_suffix:${s}) overlaps ${tagB}(domain_suffix:${s})`,
+          });
+        }
+      }
+
+      // 3) Exact domain covered by another group's domain_suffix (both directions)
+      for (const d of setA.domain) {
+        for (const anc of collectAncestorSuffixes(d, true)) {
+          if (setB.domain_suffix.has(anc)) {
+            conflicts.push({
+              kind: 'domain_under_suffix_overlap',
+              tagA,
+              ruleA: `domain:${d}`,
+              tagB,
+              ruleB: `domain_suffix:${anc}`,
+              witness: d,
+              detail: `${tagA}(domain:${d}) is covered by ${tagB}(domain_suffix:${anc})`,
+            });
+          }
+        }
+      }
+      for (const d of setB.domain) {
+        for (const anc of collectAncestorSuffixes(d, true)) {
+          if (setA.domain_suffix.has(anc)) {
+            conflicts.push({
+              kind: 'domain_under_suffix_overlap',
+              tagA,
+              ruleA: `domain_suffix:${anc}`,
+              tagB,
+              ruleB: `domain:${d}`,
+              witness: d,
+              detail: `${tagB}(domain:${d}) is covered by ${tagA}(domain_suffix:${anc})`,
+            });
+          }
+        }
+      }
+
+      // 4) Parent-child domain_suffix subtree overlap (both directions, strictly distinct suffixes)
+      for (const sa of setA.domain_suffix) {
+        for (const anc of collectAncestorSuffixes(sa, false)) {
+          if (setB.domain_suffix.has(anc)) {
+            conflicts.push({
+              kind: 'suffix_subtree_overlap',
+              tagA,
+              ruleA: `domain_suffix:${sa}`,
+              tagB,
+              ruleB: `domain_suffix:${anc}`,
+              witness: sa,
+              detail: `${tagA}(domain_suffix:${sa}) is a subdomain tree inside ${tagB}(domain_suffix:${anc})`,
+            });
+          }
+        }
+      }
+      for (const sb of setB.domain_suffix) {
+        for (const anc of collectAncestorSuffixes(sb, false)) {
+          if (setA.domain_suffix.has(anc)) {
+            conflicts.push({
+              kind: 'suffix_subtree_overlap',
+              tagA,
+              ruleA: `domain_suffix:${anc}`,
+              tagB,
+              ruleB: `domain_suffix:${sb}`,
+              witness: sb,
+              detail: `${tagB}(domain_suffix:${sb}) is a subdomain tree inside ${tagA}(domain_suffix:${anc})`,
+            });
+          }
+        }
+      }
+
+      // 5) Defense-in-depth: keyword overlap if a caller passes domain_keyword in an ld-* set
+      for (const [kTag, kSet, oTag, oSet] of [
+        [tagA, setA, tagB, setB],
+        [tagB, setB, tagA, setA],
+      ]) {
+        for (const kw of kSet.domain_keyword) {
+          for (const d of oSet.domain) {
+            const w = findKeywordLdWitness(kw, d, false);
+            if (w) {
+              conflicts.push({
+                kind: 'keyword_overlap',
+                tagA: kTag,
+                ruleA: `domain_keyword:${kw}`,
+                tagB: oTag,
+                ruleB: `domain:${d}`,
+                witness: w,
+                detail: `${kTag}(domain_keyword:${kw}) overlaps ${oTag}(domain:${d}) via ${w}`,
+              });
+            }
+          }
+          for (const s of oSet.domain_suffix) {
+            const w = findKeywordLdWitness(kw, s, true);
+            if (w) {
+              conflicts.push({
+                kind: 'keyword_overlap',
+                tagA: kTag,
+                ruleA: `domain_keyword:${kw}`,
+                tagB: oTag,
+                ruleB: `domain_suffix:${s}`,
+                witness: w,
+                detail: `${kTag}(domain_keyword:${kw}) overlaps ${oTag}(domain_suffix:${s}) via ${w}`,
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    ok: conflicts.length === 0,
+    conflicts,
+    stats: {
+      checkedLdTags: ldTags.length,
+      checkedPairs,
+      checkedEntries,
+    },
+  };
+}
+
 // ── 上游适配器：返回 blank() 形状的集合 ──────────────────────────
 const adapters = {
   'singbox-json': (up, cat, file) => {
@@ -820,6 +1006,12 @@ async function main() {
   for (const c of ldOrtho.conflicts) {
     orthogonalityLeaks.push(`ld-cross-layer[${c.kind}]: ${c.detail}`);
   }
+  // 额外校验 5 [P2-1]：Landscape 物理选路集 ld-{ecmp-cdn,wan2-bulk,nat1-direct} 组内两两精确 + 子域名树互斥门禁
+  // 杜绝高优先级物理选路规则（如 index=310 ld-ecmp-cdn）永久遮蔽低优先级物理选路规则（如 index=610 ld-nat1-direct）
+  const ldIntra = verifyLdIntraGroupMutualExclusion(builtRules);
+  for (const c of ldIntra.conflicts) {
+    orthogonalityLeaks.push(`ld-intra-group[${c.kind}]: ${c.detail}`);
+  }
   manifest.orthogonality = {
     checked: true,
     checked_sets: cnExcludeTags.length,
@@ -833,11 +1025,18 @@ async function main() {
       audited_shared_cdn_bypassed: ldOrtho.stats.reverseSharedCdnBypassed,
       conflicts: ldOrtho.conflicts.length,
     },
+    ld_intra_group: {
+      checked: true,
+      ld_sets: ldIntra.stats.checkedLdTags,
+      checked_pairs: ldIntra.stats.checkedPairs,
+      checked_entries: ldIntra.stats.checkedEntries,
+      conflicts: ldIntra.conflicts.length,
+    },
   };
   if (orthogonalityLeaks.length) {
-    throw new Error(`正交性校验失败（跨集/跨层冲突 ${orthogonalityLeaks.length} 条）: ${orthogonalityLeaks.slice(0, 10).join(' | ')}`);
+    throw new Error(`正交性校验失败（跨集/跨层/组内冲突 ${orthogonalityLeaks.length} 条）: ${orthogonalityLeaks.slice(0, 10).join(' | ')}`);
   }
-  log(`  ✓ 正交性门禁通过（cn-domains vs ${cnExcludeTags.length} 个纯代理集 + 3 个 ld-* 跨层分流冲突 = 0）`);
+  log(`  ✓ 正交性门禁通过（cn-domains vs ${cnExcludeTags.length} 个纯代理集 + 3 个 ld-* 跨层与组内互斥冲突 = 0）`);
 
   // ── v2ray .dat：geosite.dat / geoip.dat，与 .srs 共用同一份合并结果 ──
   // 类型映射按 v2ray 真实语义（v2fly/domain-list-community 的映射，Landscape 的

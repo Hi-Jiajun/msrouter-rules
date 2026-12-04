@@ -11,6 +11,7 @@ import {
   findKeywordLdWitness,
   findRuleMatchDetail,
   verifyLdCrossLayerOrthogonality,
+  verifyLdIntraGroupMutualExclusion,
 } from '../tools/build.mjs';
 import { decodeGeoSiteList } from '../tools/dat.mjs';
 
@@ -329,6 +330,142 @@ test('unit [R3-1]: verifyLdCrossLayerOrthogonality pinpoints exact conflicting d
         && c.proxyTag === 'google'
         && c.proxyMatch === 'keyword:google'),
       `expected unguarded stun.l.google.com keyword collision, got: ${JSON.stringify(res3.conflicts)}`,
+    );
+  }
+});
+
+test('contract [P2-1]: ld-{ecmp-cdn,wan2-bulk,nat1-direct} pass strict pairwise intra-group mutual exclusion & steamserver.net dedup', () => {
+  const jsonMap = loadDistRulesMap();
+  const intraJson = verifyLdIntraGroupMutualExclusion(jsonMap);
+  assert.equal(
+    intraJson.ok,
+    true,
+    `dist/json ld-* intra-group overlap detected:\n${intraJson.conflicts.map(c => c.detail).join('\n')}`,
+  );
+  assert.equal(intraJson.conflicts.length, 0);
+  assert.equal(intraJson.stats.checkedLdTags, 3);
+  assert.equal(intraJson.stats.checkedPairs, 3);
+
+  // steamserver.net must live exclusively in ld-nat1-direct (never shadowed by ld-ecmp-cdn)
+  assert.equal(jsonMap['ld-ecmp-cdn'].domain_suffix.has('steamserver.net'), false);
+  assert.equal(jsonMap['ld-ecmp-cdn'].domain.has('steamserver.net'), false);
+  assert.equal(jsonMap['ld-nat1-direct'].domain_suffix.has('steamserver.net'), true);
+
+  // Compiled geosite.dat must pass the exact same pairwise intra-group gate
+  const datMap = decodeGeositeDatRulesMap();
+  const intraDat = verifyLdIntraGroupMutualExclusion(datMap);
+  assert.equal(
+    intraDat.ok,
+    true,
+    `dist/geosite.dat ld-* intra-group overlap detected:\n${intraDat.conflicts.map(c => c.detail).join('\n')}`,
+  );
+  assert.equal(intraDat.conflicts.length, 0);
+  assert.equal(datMap['ld-ecmp-cdn'].domain_suffix.has('steamserver.net'), false);
+  assert.equal(datMap['ld-nat1-direct'].domain_suffix.has('steamserver.net'), true);
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.orthogonality?.ld_intra_group?.checked, true);
+  assert.equal(manifest.orthogonality?.ld_intra_group?.checked_pairs, 3);
+  assert.equal(manifest.orthogonality?.ld_intra_group?.conflicts, 0);
+});
+
+test('unit [P2-1]: verifyLdIntraGroupMutualExclusion blocks exact domain/suffix and bidirectional parent-child overlaps', () => {
+  const base = loadDistRulesMap();
+
+  // Case 1: Re-introducing exact suffix overlap (`steamserver.net` in both ld-ecmp-cdn & ld-nat1-direct) is blocked
+  {
+    const dupSuffix = cloneRulesMap(base);
+    dupSuffix['ld-ecmp-cdn'].domain_suffix.add('steamserver.net');
+    const res = verifyLdIntraGroupMutualExclusion(dupSuffix);
+    assert.equal(res.ok, false);
+    assert.ok(
+      res.conflicts.some(c =>
+        c.kind === 'exact_suffix_overlap'
+        && c.tagA === 'ld-ecmp-cdn'
+        && c.tagB === 'ld-nat1-direct'
+        && c.witness === 'steamserver.net'),
+      `expected exact_suffix_overlap on steamserver.net, got: ${JSON.stringify(res.conflicts)}`,
+    );
+  }
+
+  // Case 2: Exact domain overlap across two ld-* sets is blocked
+  {
+    const dupDomain = cloneRulesMap(base);
+    dupDomain['ld-ecmp-cdn'].domain.add('edge-dup.example.test');
+    dupDomain['ld-wan2-bulk'].domain.add('edge-dup.example.test');
+    const res = verifyLdIntraGroupMutualExclusion(dupDomain);
+    assert.equal(res.ok, false);
+    assert.ok(
+      res.conflicts.some(c =>
+        c.kind === 'exact_domain_overlap'
+        && c.tagA === 'ld-ecmp-cdn'
+        && c.tagB === 'ld-wan2-bulk'
+        && c.witness === 'edge-dup.example.test'),
+      `expected exact_domain_overlap, got: ${JSON.stringify(res.conflicts)}`,
+    );
+  }
+
+  // Case 3: Parent-child domain_suffix tree overlap is blocked in BOTH directions
+  {
+    // 3a: child suffix in ld-ecmp-cdn inside parent suffix in ld-nat1-direct
+    const childInEcmp = cloneRulesMap(base);
+    childInEcmp['ld-ecmp-cdn'].domain_suffix.add('cm.steamserver.net');
+    const resA = verifyLdIntraGroupMutualExclusion(childInEcmp);
+    assert.equal(resA.ok, false);
+    assert.ok(
+      resA.conflicts.some(c =>
+        c.kind === 'suffix_subtree_overlap'
+        && c.tagA === 'ld-ecmp-cdn'
+        && c.ruleA === 'domain_suffix:cm.steamserver.net'
+        && c.tagB === 'ld-nat1-direct'
+        && c.ruleB === 'domain_suffix:steamserver.net'),
+      `expected child-under-parent suffix overlap, got: ${JSON.stringify(resA.conflicts)}`,
+    );
+
+    // 3b: parent suffix in ld-wan2-bulk enveloping child suffix in ld-nat1-direct (`stun.qq.com`)
+    const parentInWan2 = cloneRulesMap(base);
+    parentInWan2['ld-wan2-bulk'].domain_suffix.add('qq.com');
+    const resB = verifyLdIntraGroupMutualExclusion(parentInWan2);
+    assert.equal(resB.ok, false);
+    assert.ok(
+      resB.conflicts.some(c =>
+        c.kind === 'suffix_subtree_overlap'
+        && c.tagA === 'ld-wan2-bulk'
+        && c.ruleA === 'domain_suffix:qq.com'
+        && c.tagB === 'ld-nat1-direct'
+        && c.ruleB === 'domain_suffix:stun.qq.com'),
+      `expected parent-over-child suffix overlap, got: ${JSON.stringify(resB.conflicts)}`,
+    );
+  }
+
+  // Case 4: Exact domain covered by another group's domain_suffix is blocked in BOTH directions
+  {
+    const domInEcmp = cloneRulesMap(base);
+    domInEcmp['ld-ecmp-cdn'].domain.add('cm1.steamserver.net');
+    const resA = verifyLdIntraGroupMutualExclusion(domInEcmp);
+    assert.equal(resA.ok, false);
+    assert.ok(
+      resA.conflicts.some(c =>
+        c.kind === 'domain_under_suffix_overlap'
+        && c.tagA === 'ld-ecmp-cdn'
+        && c.ruleA === 'domain:cm1.steamserver.net'
+        && c.tagB === 'ld-nat1-direct'
+        && c.ruleB === 'domain_suffix:steamserver.net'),
+      `expected domain_under_suffix_overlap (A->B), got: ${JSON.stringify(resA.conflicts)}`,
+    );
+
+    const domInWan2 = cloneRulesMap(base);
+    domInWan2['ld-wan2-bulk'].domain.add('edge.steamcontent.com');
+    const resB = verifyLdIntraGroupMutualExclusion(domInWan2);
+    assert.equal(resB.ok, false);
+    assert.ok(
+      resB.conflicts.some(c =>
+        c.kind === 'domain_under_suffix_overlap'
+        && c.tagA === 'ld-ecmp-cdn'
+        && c.ruleA === 'domain_suffix:steamcontent.com'
+        && c.tagB === 'ld-wan2-bulk'
+        && c.ruleB === 'domain:edge.steamcontent.com'),
+      `expected domain_under_suffix_overlap (B->A), got: ${JSON.stringify(resB.conflicts)}`,
     );
   }
 });

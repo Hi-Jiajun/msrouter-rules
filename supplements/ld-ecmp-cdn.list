@@ -4,7 +4,6 @@
 
 # 游戏下载 CDN（国内与双栖节点）
 DOMAIN-SUFFIX,steamcontent.com
-DOMAIN-SUFFIX,steamserver.net
 DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
 DOMAIN-SUFFIX,dl.steam.clngaa.com
 DOMAIN-SUFFIX,st.dl.eccdnx.com
