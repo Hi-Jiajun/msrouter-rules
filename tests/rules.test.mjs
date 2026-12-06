@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {
   applyDenyRules,
+  curl,
   matchesDomainSets,
   pruneDomains,
   aggregateCidrs,
@@ -396,4 +397,55 @@ test('unit: computeArtifactsHash is invariant to volatile generated_at / sing_bo
 
   const distManifest = JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8'));
   assert.equal(distManifest.artifacts_sha256, computeArtifactsHash(distManifest));
+});
+
+test('unit: curl writes atomically via tmp+rename, cleans tmp on failure, and deduplicates URLs per run under FORCE_FETCH=1', () => {
+  const baseTmp = path.join(process.env.HOME || '/tmp', '.cache', 'dsh-tmp');
+  fs.mkdirSync(baseTmp, { recursive: true });
+  const tmpDir = fs.mkdtempSync(path.join(baseTmp, 'msrouter-rules-curl-'));
+  try {
+    const outFile = path.join(tmpDir, 'meta', 'geosite.db');
+    const url = 'https://example.invalid/geosite.db';
+    const fetchedSet = new Set();
+    let callCount = 0;
+    const seenOutputs = [];
+
+    const mockOkRunner = (bin, args) => {
+      assert.equal(bin, 'curl');
+      callCount += 1;
+      const outIdx = args.indexOf('-o');
+      assert.notEqual(outIdx, -1);
+      const tmpTarget = args[outIdx + 1];
+      seenOutputs.push(tmpTarget);
+      assert.notEqual(tmpTarget, outFile, 'curl must download to temporary file, never directly to target path');
+      assert.ok(tmpTarget.endsWith('.tmp'));
+      fs.writeFileSync(tmpTarget, `geosite-payload-call-${callCount}`, 'utf8');
+    };
+
+    // Simulate 24 geosite-db references in a single FORCE_FETCH=1 run -> must fetch exactly ONCE
+    for (let i = 0; i < 24; i += 1) {
+      const got = curl(url, outFile, { forceFetch: true, fetchedSet, execFileSync: mockOkRunner });
+      assert.equal(got, outFile);
+    }
+    assert.equal(callCount, 1, 'identical URL in one run must be deduplicated even when FORCE_FETCH=1');
+    assert.equal(fs.readFileSync(outFile, 'utf8'), 'geosite-payload-call-1');
+    assert.deepEqual(fs.readdirSync(path.dirname(outFile)), ['geosite.db']);
+
+    // Simulate interrupted download on a fresh run -> existing valid cache stays intact & .tmp is removed
+    const mockFailRunner = (_bin, args) => {
+      const tmpTarget = args[args.indexOf('-o') + 1];
+      fs.writeFileSync(tmpTarget, 'truncated-partial-bytes', 'utf8');
+      throw new Error('simulated curl exit 56');
+    };
+    const freshFetchedSet = new Set();
+    assert.throws(
+      () => curl(url, outFile, { forceFetch: true, fetchedSet: freshFetchedSet, execFileSync: mockFailRunner }),
+      /simulated curl exit 56/,
+    );
+    assert.equal(fs.readFileSync(outFile, 'utf8'), 'geosite-payload-call-1');
+    assert.deepEqual(fs.readdirSync(path.dirname(outFile)), ['geosite.db']);
+    assert.equal(freshFetchedSet.size, 0, 'failed fetch must not be recorded in fetchedSet');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

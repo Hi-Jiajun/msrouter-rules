@@ -21,10 +21,32 @@ const TYPES = ['domain', 'domain_suffix', 'domain_keyword', 'domain_regex', 'ip_
 const log = (...a) => console.log(...a);
 const mkdir = d => fs.mkdirSync(d, { recursive: true });
 
-function curl(url, out) {
-  if (fs.existsSync(out) && process.env.FORCE_FETCH !== '1') return out;
+const fetchedThisRun = new Set();
+
+export function curl(url, out, opts = {}) {
+  const fetchedSet = opts.fetchedSet || fetchedThisRun;
+  const forceFetch = opts.forceFetch ?? (process.env.FORCE_FETCH === '1');
+  const runner = opts.execFileSync || execFileSync;
+  const dedupKey = `${url}\0${path.resolve(out)}`;
+
+  if (fetchedSet.has(dedupKey) && fs.existsSync(out)) return out;
+  if (fs.existsSync(out) && !forceFetch) {
+    fetchedSet.add(dedupKey);
+    return out;
+  }
+
   mkdir(path.dirname(out));
-  execFileSync('curl', ['-fsSL', '--retry', '3', '--max-time', '120', '-o', out, url], { stdio: 'pipe' });
+  const tmp = `${out}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+  try {
+    runner('curl', ['-fsSL', '--retry', '3', '--max-time', '120', '-o', tmp, url], { stdio: 'pipe' });
+    fs.renameSync(tmp, out);
+    fetchedSet.add(dedupKey);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+    } catch {}
+    throw err;
+  }
   return out;
 }
 // rule-set match 专用：区分「命中」与「命令失败」。
