@@ -683,5 +683,85 @@
     "domain": "cm1.steamserver.net",
     "set": "ld-nat1-direct",
     "expect": "in"
+  },
+  {
+    "domain": "arkoselabs.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "client-api.arkoselabs.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "intercom.io",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "widget.intercom.io",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "intercomcdn.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "js.intercomcdn.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "hcaptcha.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "newassets.hcaptcha.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "statsigapi.net",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "events.statsigapi.net",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "sift.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "siftscience.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "arkoselabs.com",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "intercom.io",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "hcaptcha.com",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "sift.com",
+    "set": "cn-domains",
+    "expect": "out"
   }
 ]

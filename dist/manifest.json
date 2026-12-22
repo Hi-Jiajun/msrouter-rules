@@ -1,57 +1,57 @@
 {
-  "generated_at": "2026-12-04T08:12:51.989Z",
-  "sing_box": "sing-box version 1.14.4",
+  "generated_at": "2026-12-22T15:12:32.142Z",
+  "sing_box": "sing-box version 1.14.10",
   "rule_sets": {
     "cn-domains": {
       "sources": [
         {
           "ref": "senshinya:ChinaMax",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "8f2d15cd9d924ee3929f4edbbdbf39eb06c8291b443eb31a6829abff7c1c3cfc",
+          "upstream_sha256": "72aa44559a0250710ad0fd2495123c04cdd4d550efe87e33125ab5d896d8bd9a",
           "counts": {
             "domain": 271,
             "domain_suffix": 110207,
             "domain_keyword": 13,
             "domain_regex": 0,
-            "ip_cidr": 12753
+            "ip_cidr": 12755
           }
         }
       ],
-      "raw_total": 123244,
-      "total": 122737,
+      "raw_total": 123246,
+      "total": 122734,
       "optimization": {
         "denied_entries": 32,
-        "excluded_domains": 75,
+        "excluded_domains": 77,
         "protected_kept": 0,
         "pruned_domains": 333,
-        "aggregated_cidrs": 67
+        "aggregated_cidrs": 70
       },
       "counts": {
         "domain": 192,
-        "domain_suffix": 109848,
+        "domain_suffix": 109846,
         "domain_keyword": 11,
-        "ip_cidr": 12686
+        "ip_cidr": 12685
       },
-      "srs_sha256": "f9d0d10ddf89c79ed92f71a9760632b6357b3ecfe669ffe183382471f3d086c4",
-      "srs_bytes": 492696
+      "srs_sha256": "8c530fe1222cf9111e81e77b8c98f4899d06e90001a8e4b9f5c2b4cd5a703908",
+      "srs_bytes": 492678
     },
     "cn-ip": {
       "sources": [
         {
           "ref": "chinaip:china46",
           "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china46.txt",
-          "upstream_sha256": "228c61217f4584fa3702ba3821f749bad46fe9c42d3d92e61e172bd74f41a214",
+          "upstream_sha256": "577d0f556aaf778afd499a8d2eacb02a62131d7766c22e60dd039faa864c6f85",
           "counts": {
             "domain": 0,
             "domain_suffix": 0,
             "domain_keyword": 0,
             "domain_regex": 0,
-            "ip_cidr": 9638
+            "ip_cidr": 5421
           }
         }
       ],
-      "raw_total": 9638,
-      "total": 9638,
+      "raw_total": 5421,
+      "total": 5421,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
@@ -60,10 +60,10 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "ip_cidr": 9638
+        "ip_cidr": 5421
       },
-      "srs_sha256": "86619c12678a4ed33fd88ccbd276ab5765df2b29b9aeca3e1baa3127df3f7faf",
-      "srs_bytes": 36419
+      "srs_sha256": "7ba3b56bca9c5d6ef64b1526f5e561f2bbcf1d3cff58d2b0d6187ae161274e82",
+      "srs_bytes": 20101
     },
     "private": {
       "sources": [
@@ -100,7 +100,7 @@
         {
           "ref": "senshinya:Netflix",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "f93a17710532ac3f1f46eab07eff687edd5198e960148c6cf970cf780faa4c18",
+          "upstream_sha256": "41b8a3bb0ebca3fb930392f56f9709d5ca8b2c17294092a3403664c50cc23ef1",
           "counts": {
             "domain": 3,
             "domain_suffix": 30,
@@ -112,7 +112,7 @@
         {
           "ref": "meta:netflix",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 24,
             "domain_suffix": 24,
@@ -145,24 +145,24 @@
         {
           "ref": "ripe:AS2906",
           "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource={cat}",
-          "upstream_sha256": "4fc4c77211159f3df67ab1edee859eb820bfdafc58280113b7afcc5cc52a1c3d",
+          "upstream_sha256": "2e90834e421ed3f42a91ceb73c6de14066bd0fa6c64764d135b4018bfae917a2",
           "counts": {
             "domain": 0,
             "domain_suffix": 0,
             "domain_keyword": 0,
             "domain_regex": 0,
-            "ip_cidr": 519
+            "ip_cidr": 515
           }
         }
       ],
-      "raw_total": 519,
+      "raw_total": 515,
       "total": 23,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
         "pruned_domains": 0,
-        "aggregated_cidrs": 496
+        "aggregated_cidrs": 492
       },
       "counts": {
         "ip_cidr": 23
@@ -175,7 +175,7 @@
         {
           "ref": "senshinya:Disney",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "25f44232634e6a05f3987d512120880083bb4de7ba14bc6c09cef3b52363e229",
+          "upstream_sha256": "26920cd808952a906537e838c5266d84077e4cbc0f493eec75abd0e9393400cb",
           "counts": {
             "domain": 0,
             "domain_suffix": 172,
@@ -187,7 +187,7 @@
         {
           "ref": "meta:disney",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 224,
             "domain_suffix": 218,
@@ -217,7 +217,7 @@
         {
           "ref": "senshinya:HBO",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "ab46a97664de2876fba35d65ed8c03d8ed7c6ca838a58c5e18b9940031bdb670",
+          "upstream_sha256": "56ec319f99fd065a7be919e3ad5ba86024424c5fbdb496ece45e945a6676ce48",
           "counts": {
             "domain": 0,
             "domain_suffix": 47,
@@ -229,7 +229,7 @@
         {
           "ref": "meta:hbo",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 64,
             "domain_suffix": 65,
@@ -259,7 +259,7 @@
         {
           "ref": "senshinya:Hulu",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "b2f079c8aa3c6a3579f1fb2fc548d726677fd84ded551f9b818795c2a72945fd",
+          "upstream_sha256": "e9bde9ca3f7068f05aa727260c37a5f9f7cc4173eec2f55465fa0187153fb57d",
           "counts": {
             "domain": 1,
             "domain_suffix": 57,
@@ -271,7 +271,7 @@
         {
           "ref": "meta:hulu",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 48,
             "domain_suffix": 47,
@@ -302,7 +302,7 @@
         {
           "ref": "senshinya:PrimeVideo",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "0c83138f0892decc9f7f7960c60eb7c7db88884a270ba95f0a5fa59c0c74e072",
+          "upstream_sha256": "a9406bc12ca6220404c99692694b6a3090e37191e7c0f9818e403d236fb0af70",
           "counts": {
             "domain": 9,
             "domain_suffix": 6,
@@ -314,7 +314,7 @@
         {
           "ref": "meta:primevideo",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 24,
             "domain_suffix": 14,
@@ -346,7 +346,7 @@
         {
           "ref": "senshinya:AppleTV",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "af222c8014de0d2d8d264be44892e1e7c8c1841e77a7ee3e54f14912c5feccf9",
+          "upstream_sha256": "31dc16efdd42cf69ea6c76874b68194a5c1536890551fb427efcb46408f8779e",
           "counts": {
             "domain": 6,
             "domain_suffix": 1,
@@ -377,7 +377,7 @@
         {
           "ref": "senshinya:YouTube",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "1e0af713679e20085994835e43319436f96ef4ef00bfd25ba7178ff84de13408",
+          "upstream_sha256": "376d1abc412805f1997d489f027425f173a69162879c223d7a327eadf5be5f1d",
           "counts": {
             "domain": 0,
             "domain_suffix": 179,
@@ -389,23 +389,23 @@
         {
           "ref": "meta:youtube",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 177,
-            "domain_suffix": 177,
+            "domain": 178,
+            "domain_suffix": 178,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 361,
+      "raw_total": 363,
       "total": 14,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 347,
+        "pruned_domains": 349,
         "aggregated_cidrs": 0
       },
       "counts": {
@@ -422,7 +422,7 @@
         {
           "ref": "senshinya:TikTok",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "d731d645aefedc196be5dd23aa2e525bbc1708dd1a8c6dbe15964c9ff2d198d0",
+          "upstream_sha256": "674379925492dd1333f3952aa5616087d7f162b030cf1f6ed5effb54080f84a3",
           "counts": {
             "domain": 4,
             "domain_suffix": 28,
@@ -434,7 +434,7 @@
         {
           "ref": "meta:tiktok",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 40,
             "domain_suffix": 34,
@@ -466,10 +466,10 @@
         {
           "ref": "meta:category-ai-!cn",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 213,
-            "domain_suffix": 179,
+            "domain": 250,
+            "domain_suffix": 205,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
@@ -488,28 +488,28 @@
           }
         }
       ],
-      "raw_total": 405,
-      "total": 226,
+      "raw_total": 466,
+      "total": 261,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 179,
+        "pruned_domains": 205,
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 34,
-        "domain_suffix": 192
+        "domain": 45,
+        "domain_suffix": 216
       },
-      "srs_sha256": "9049d3a222717364a7e9ecab7d17d631ebe038145dac229c496a84bb46cd8d10",
-      "srs_bytes": 2140
+      "srs_sha256": "076a13afd37962f184b132b87a2d9c9bcb41121574ca3e75547c47b39eb07f14",
+      "srs_bytes": 2428
     },
     "telegram": {
       "sources": [
         {
           "ref": "senshinya:Telegram",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "ed9f13c52867be425dc8ab4f1cced3ded006863343a562ea6a4b92787bd0643b",
+          "upstream_sha256": "e1787358f0dc787330a2646b84a9da4af321f65c1cfc0b254c39075ec7f7641e",
           "counts": {
             "domain": 2,
             "domain_suffix": 22,
@@ -521,7 +521,7 @@
         {
           "ref": "meta:telegram",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 21,
             "domain_suffix": 21,
@@ -584,7 +584,7 @@
         {
           "ref": "senshinya:Twitter",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "a0c05533c7aea0a9f48b1c44615effa04a10fb0b0cc33a8ffed768c86c809ab5",
+          "upstream_sha256": "7e83872159a1bf4fc59298b2b2c003670468ce48b47866d757c3006e76b5ca96",
           "counts": {
             "domain": 0,
             "domain_suffix": 26,
@@ -596,7 +596,7 @@
         {
           "ref": "meta:twitter",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 24,
             "domain_suffix": 24,
@@ -628,7 +628,7 @@
         {
           "ref": "senshinya:Facebook",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "e083848cbd875cfc762960452bc7b469aa3949a0ee1bb17bfe155c2030f43960",
+          "upstream_sha256": "cc52195a24ea49308de0c0a80100b07d0114c914f24db66c6841d227671ad35f",
           "counts": {
             "domain": 0,
             "domain_suffix": 544,
@@ -640,7 +640,7 @@
         {
           "ref": "meta:facebook",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 397,
             "domain_suffix": 396,
@@ -684,7 +684,7 @@
         {
           "ref": "meta:instagram",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 74,
             "domain_suffix": 74,
@@ -715,7 +715,7 @@
         {
           "ref": "senshinya:GitHub",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "1f3be38e5771d8df47613800739962efd6294aaf3002e92074c870fd3dbbeb32",
+          "upstream_sha256": "a66d99fa7d73038938ed21509557a138d874911874219fcd08303b341ed32b76",
           "counts": {
             "domain": 0,
             "domain_suffix": 30,
@@ -727,9 +727,9 @@
         {
           "ref": "meta:github",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 65,
+            "domain": 66,
             "domain_suffix": 33,
             "domain_keyword": 0,
             "domain_regex": 0,
@@ -737,8 +737,8 @@
           }
         }
       ],
-      "raw_total": 104,
-      "total": 36,
+      "raw_total": 105,
+      "total": 37,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
@@ -747,19 +747,19 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 21,
+        "domain": 22,
         "domain_suffix": 14,
         "domain_keyword": 1
       },
-      "srs_sha256": "dd2d0398660e250767d3caf2daa7ca71755561322d2295aa19d11545dcf94270",
-      "srs_bytes": 305
+      "srs_sha256": "69288547497efbc2f7a1a2dd75b56481093f73caad25df481adc67cba8a5c65b",
+      "srs_bytes": 352
     },
     "spotify": {
       "sources": [
         {
           "ref": "senshinya:Spotify",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "982b1d05ab56492089771655a7df853fa6918798d08c3ad2d2b1608aa465ed01",
+          "upstream_sha256": "c82f2b602a8831861dcf126807f8696d2c9edbf1a234f621b0ee97e30b354df2",
           "counts": {
             "domain": 6,
             "domain_suffix": 20,
@@ -771,7 +771,7 @@
         {
           "ref": "meta:spotify",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 28,
             "domain_suffix": 18,
@@ -803,7 +803,7 @@
         {
           "ref": "senshinya:PayPal",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "1956b31cbe2c48cd067ec726a186f2d1a87ae304be3db876333299c82ef54e87",
+          "upstream_sha256": "d21bedf06f73f2d133f6476bfc6dfbd3c0b8299ea79388fd35a69df3bb79b36f",
           "counts": {
             "domain": 0,
             "domain_suffix": 246,
@@ -815,7 +815,7 @@
         {
           "ref": "meta:paypal",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 245,
             "domain_suffix": 244,
@@ -846,7 +846,7 @@
         {
           "ref": "senshinya:Speedtest",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "3deae7142a121cef6355efaa0e03aec161a302545a05c7f42804f829d51820b7",
+          "upstream_sha256": "4f0ff3780c997525d107bbe1f1d4547653de4f0e2a41e31412380d2f53edf9c4",
           "counts": {
             "domain": 0,
             "domain_suffix": 7,
@@ -858,7 +858,7 @@
         {
           "ref": "meta:speedtest",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 20,
             "domain_suffix": 19,
@@ -889,7 +889,7 @@
         {
           "ref": "senshinya:Apple",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "47f7bb93080d38450e15d2bfeecb5fe3a49ac53a193e4763f68b2ba67fd5eb15",
+          "upstream_sha256": "445546c9707ea0e9219485db12f5ee04a2a7c68060617eb68487f5194bb48d0a",
           "counts": {
             "domain": 9,
             "domain_suffix": 1550,
@@ -901,40 +901,40 @@
         {
           "ref": "meta:apple",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 1789,
-            "domain_suffix": 1540,
+            "domain": 1671,
+            "domain_suffix": 1420,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 3373,
-      "total": 1576,
+      "raw_total": 3265,
+      "total": 1577,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 1797,
+        "pruned_domains": 1688,
         "aggregated_cidrs": 0
       },
       "counts": {
         "domain": 8,
-        "domain_suffix": 1548,
+        "domain_suffix": 1549,
         "domain_keyword": 7,
         "ip_cidr": 13
       },
-      "srs_sha256": "7586e5d76e783a96fe1b9bcb0ae4353aa43e7adcc7ed3270bc8d94a4168cbf9a",
-      "srs_bytes": 14453
+      "srs_sha256": "83fddab4fe016a36151a7b9f254ae099bd40e80e248653d73dba2143fba00392",
+      "srs_bytes": 14456
     },
     "microsoft": {
       "sources": [
         {
           "ref": "senshinya:Microsoft",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "385ca6a43c4a8a1fc7f11dae69a303345d71bc91bcd1073657735562b1f99f09",
+          "upstream_sha256": "3135c9f582b5de752ca090a9bf79c6fa0bbd3b9357cdc7946b2afa36c8f2746f",
           "counts": {
             "domain": 1,
             "domain_suffix": 663,
@@ -946,9 +946,9 @@
         {
           "ref": "meta:microsoft",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 743,
+            "domain": 748,
             "domain_suffix": 637,
             "domain_keyword": 3,
             "domain_regex": 0,
@@ -956,29 +956,29 @@
           }
         }
       ],
-      "raw_total": 1519,
-      "total": 617,
+      "raw_total": 1524,
+      "total": 618,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 902,
+        "pruned_domains": 906,
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 8,
+        "domain": 9,
         "domain_suffix": 605,
         "domain_keyword": 4
       },
-      "srs_sha256": "1aeb2076f1e68636acb087306c93a96a4fa004765d01d21e68fe6946a907ae1e",
-      "srs_bytes": 5392
+      "srs_sha256": "c0c2f472a041e7e225803763a7ad41725451a44733bd7e0adcabed409034d8aa",
+      "srs_bytes": 5444
     },
     "google": {
       "sources": [
         {
           "ref": "senshinya:Google",
           "url": "https://raw.githubusercontent.com/senshinya/singbox_ruleset/main/rule/{cat}/{cat}.json",
-          "upstream_sha256": "058a65e8c9d00f2d54f754de3ac0f7478e89dbb26fecb19e65ddba5408cf6869",
+          "upstream_sha256": "ab7eabe371f2da8311f713f1b89b4e48d05572b4e1fd92d56bfe370487f772ae",
           "counts": {
             "domain": 1,
             "domain_suffix": 684,
@@ -990,42 +990,42 @@
         {
           "ref": "meta:google",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 1038,
-            "domain_suffix": 839,
+            "domain": 1048,
+            "domain_suffix": 843,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 1960,
-      "total": 544,
+      "raw_total": 1974,
+      "total": 548,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 1416,
+        "pruned_domains": 1426,
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 534,
+        "domain_suffix": 538,
         "domain_keyword": 5,
         "ip_cidr": 5
       },
-      "srs_sha256": "7a08d26b1787f2cefe57d4b12186de2a0979b80729a8f538673870956d553790",
-      "srs_bytes": 4303
+      "srs_sha256": "3537340e0a3075af75733b17d163101f8f1406684c26156ac31aa01d16d0899a",
+      "srs_bytes": 4354
     },
     "force-direct": {
       "sources": [
         {
           "ref": "aethersailor:Custom_Direct",
           "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/{cat}.list",
-          "upstream_sha256": "6fd4bd1c93ee115b89c75b2bfafbc289f444c80d0b8a7c69b8afb6bb7fe047e6",
+          "upstream_sha256": "f685bc3e9f36bdb12fea02229cb5c712b5c4ca9560ba623da7268fe8c23b0e2a",
           "counts": {
-            "domain": 0,
-            "domain_suffix": 1134,
+            "domain": 94,
+            "domain_suffix": 1489,
             "domain_keyword": 3,
             "domain_regex": 0,
             "ip_cidr": 0
@@ -1044,30 +1044,30 @@
           }
         }
       ],
-      "raw_total": 1142,
-      "total": 1120,
+      "raw_total": 1591,
+      "total": 1482,
       "optimization": {
-        "denied_entries": 19,
+        "denied_entries": 106,
         "excluded_domains": 0,
         "protected_kept": 0,
         "pruned_domains": 3,
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 1119,
+        "domain_suffix": 1481,
         "domain_keyword": 1
       },
-      "srs_sha256": "b0eee7f2b31d8b9eb15d3490b298674c658d30feaf44964c85a1baaaae76b6cf",
-      "srs_bytes": 7496
+      "srs_sha256": "e4dea6959c663e78ba1d7ff9ead8ed1e766abcae592c88b400c5688ca7b49da6",
+      "srs_bytes": 9730
     },
     "force-proxy": {
       "sources": [
         {
           "ref": "aethersailor:Custom_Proxy",
           "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/{cat}.list",
-          "upstream_sha256": "d7a1b7b5f40e7bf40a28ea925a26f8b5cd1c6303ee2974f934b845bc032c7333",
+          "upstream_sha256": "440909555feccff3bfa4f96787ddcc85e294fde78dddf4a343eda3c007684f10",
           "counts": {
-            "domain": 0,
+            "domain": 3,
             "domain_suffix": 17,
             "domain_keyword": 0,
             "domain_regex": 0,
@@ -1077,10 +1077,10 @@
         {
           "ref": "loyalsoldier:gfw",
           "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/{cat}.txt",
-          "upstream_sha256": "3163a5fa53aedf10425414d08039f332543801567db75182407f1c330be57c98",
+          "upstream_sha256": "33f81d050a1d76f61ccdd36b59d1444e9d47250560f9ec6993af4b024816e170",
           "counts": {
             "domain": 0,
-            "domain_suffix": 4452,
+            "domain_suffix": 4493,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
@@ -1089,18 +1089,18 @@
         {
           "ref": "local:force-proxy",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "1d0c3317c546bac3aa217317f456bd4e84dc2552e2a76e0b6d78696f4a010ccb",
+          "upstream_sha256": "48df11ef8b200e066d62d88636622aef1daec608503c66f4e7aea4f382fbc20f",
           "counts": {
             "domain": 2,
-            "domain_suffix": 44,
+            "domain_suffix": 51,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 4510,
-      "total": 4486,
+      "raw_total": 4561,
+      "total": 4537,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
@@ -1109,11 +1109,11 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 2,
-        "domain_suffix": 4484
+        "domain": 5,
+        "domain_suffix": 4532
       },
-      "srs_sha256": "bb67b8aff2def51e49fed39fb5b7714bcb46258854492281a9ff5358d28fde65",
-      "srs_bytes": 29067
+      "srs_sha256": "401062e4dbabb83c56bbcf50c2eb1b8ce591b7051d57d0ebaa37b3980f385afb",
+      "srs_bytes": 29387
     },
     "direct-extra": {
       "sources": [
@@ -1144,7 +1144,7 @@
         {
           "ref": "meta:apple-cn",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 165,
             "domain_suffix": 0,
@@ -1156,10 +1156,10 @@
         {
           "ref": "meta:apple@cn",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
-            "domain": 297,
-            "domain_suffix": 61,
+            "domain": 304,
+            "domain_suffix": 62,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
@@ -1168,7 +1168,7 @@
         {
           "ref": "meta:microsoft@cn",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 189,
             "domain_suffix": 139,
@@ -1180,7 +1180,7 @@
         {
           "ref": "meta:category-games@cn",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 37,
             "domain_suffix": 33,
@@ -1192,7 +1192,7 @@
         {
           "ref": "meta:category-game-platforms-download@cn",
           "url": "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.db",
-          "upstream_sha256": "a0f96e4965c379f5e7142b292d4ff8c6aa4bb9ec104c7e787b7014af0c327bd0",
+          "upstream_sha256": "cdc1cf60262415d1719889e4b377e59e11156d73afeab844024ea32da608f310",
           "counts": {
             "domain": 24,
             "domain_suffix": 0,
@@ -1214,21 +1214,21 @@
           }
         }
       ],
-      "raw_total": 1270,
-      "total": 559,
+      "raw_total": 1278,
+      "total": 566,
       "optimization": {
         "denied_entries": 23,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 688,
+        "pruned_domains": 689,
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 298,
-        "domain_suffix": 261
+        "domain": 304,
+        "domain_suffix": 262
       },
-      "srs_sha256": "a55419155ec7fff3dfae8ac2ad6ada661a97125a7300e21b3dcee6fcd3ce074e",
-      "srs_bytes": 4937
+      "srs_sha256": "e35dff61057dc84c437cd1a109ae3d83df46eaeacea1dc6735c25cd276f0ae09",
+      "srs_bytes": 4997
     },
     "fakeip-filter": {
       "sources": [
@@ -1278,10 +1278,10 @@
         {
           "ref": "aethersailor:Encrypted_DNS",
           "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/{cat}.list",
-          "upstream_sha256": "53c6283d631a0980fa8e367531a879321e0676c7dcc824b9a46a7b985124c170",
+          "upstream_sha256": "4ab5d73fc944648387203a060dc742873de3bd42fa039af274b57b3575318b68",
           "counts": {
-            "domain": 10,
-            "domain_suffix": 3573,
+            "domain": 14,
+            "domain_suffix": 3558,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
@@ -1300,8 +1300,8 @@
           }
         }
       ],
-      "raw_total": 3585,
-      "total": 3581,
+      "raw_total": 3574,
+      "total": 3570,
       "optimization": {
         "denied_entries": 4,
         "excluded_domains": 0,
@@ -1310,11 +1310,11 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 10,
-        "domain_suffix": 3571
+        "domain": 14,
+        "domain_suffix": 3556
       },
-      "srs_sha256": "089e09546109e48db795b3d7ac990df5294a4ee00f125256b841db1ba1b3cf75",
-      "srs_bytes": 31828
+      "srs_sha256": "8a4a59dd3ed6fd7163c48b88b877018f1f5f227bc96ff883ad9e8c5b58c8881a",
+      "srs_bytes": 31810
     },
     "ld-ecmp-cdn": {
       "sources": [
@@ -1431,12 +1431,12 @@
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "1ca6e4aae2f87a4f3ddfa6a07177f88b4c0eed1538ddc24aaf610b60b7b76dfc",
-      "bytes": 2232068,
+      "sha256": "4ceee0e1c2b10f6266a6cf23079fb1fbe638260a6322d39d65902898d1151f33",
+      "bytes": 2240277,
       "entries": 30,
-      "domains": 124009,
+      "domains": 124458,
       "keys": {
-        "cn": 110051,
+        "cn": 110049,
         "private": 25,
         "netflix": 25,
         "disney": 234,
@@ -1446,30 +1446,30 @@
         "appletv": 7,
         "youtube": 11,
         "tiktok": 32,
-        "ai": 226,
+        "ai": 261,
         "telegram": 28,
         "twitter": 18,
         "facebook": 370,
         "instagram": 37,
-        "github": 36,
+        "github": 37,
         "spotify": 5,
         "paypal": 81,
         "speedtest": 12,
-        "apple": 1563,
-        "microsoft": 617,
-        "google": 539,
-        "force-direct": 1120,
-        "force-proxy": 4486,
-        "direct-extra": 559,
+        "apple": 1564,
+        "microsoft": 618,
+        "google": 543,
+        "force-direct": 1482,
+        "force-proxy": 4537,
+        "direct-extra": 566,
         "fakeip-filter": 59,
-        "encrypted-dns": 3581,
+        "encrypted-dns": 3570,
         "ld-ecmp-cdn": 69,
         "ld-wan2-bulk": 26,
         "ld-nat1-direct": 14
       },
       "by_type": {
         "cn": {
-          "domain_suffix": 109848,
+          "domain_suffix": 109846,
           "domain": 192,
           "domain_keyword": 11
         },
@@ -1511,8 +1511,8 @@
           "domain_keyword": 2
         },
         "ai": {
-          "domain_suffix": 192,
-          "domain": 34
+          "domain_suffix": 216,
+          "domain": 45
         },
         "telegram": {
           "domain_suffix": 25,
@@ -1533,7 +1533,7 @@
         },
         "github": {
           "domain_suffix": 14,
-          "domain": 21,
+          "domain": 22,
           "domain_keyword": 1
         },
         "spotify": {
@@ -1549,38 +1549,38 @@
           "domain_keyword": 1
         },
         "apple": {
-          "domain_suffix": 1548,
+          "domain_suffix": 1549,
           "domain": 8,
           "domain_keyword": 7
         },
         "microsoft": {
           "domain_suffix": 605,
-          "domain": 8,
+          "domain": 9,
           "domain_keyword": 4
         },
         "google": {
-          "domain_suffix": 534,
+          "domain_suffix": 538,
           "domain_keyword": 5
         },
         "force-direct": {
-          "domain_suffix": 1119,
+          "domain_suffix": 1481,
           "domain_keyword": 1
         },
         "force-proxy": {
-          "domain_suffix": 4484,
-          "domain": 2
+          "domain_suffix": 4532,
+          "domain": 5
         },
         "direct-extra": {
-          "domain_suffix": 261,
-          "domain": 298
+          "domain_suffix": 262,
+          "domain": 304
         },
         "fakeip-filter": {
           "domain_suffix": 56,
           "domain": 3
         },
         "encrypted-dns": {
-          "domain_suffix": 3571,
-          "domain": 10
+          "domain_suffix": 3556,
+          "domain": 14
         },
         "ld-ecmp-cdn": {
           "domain_suffix": 69
@@ -1596,19 +1596,19 @@
     },
     "geoip": {
       "file": "geoip.dat",
-      "sha256": "b94ad8673f14abc9b5b3e6fcb9c84284a18a1e431c2a4441bd44a0147bf894da",
-      "bytes": 138093,
+      "sha256": "35ce6f8ec18922972db6f31920a21cdfb6388b8513bb987aba7e82cdb8a3b5c3",
+      "bytes": 70435,
       "entries": 3,
-      "cidrs": 9672,
+      "cidrs": 5455,
       "keys": {
-        "cn": 9638,
+        "cn": 5421,
         "netflix": 23,
         "telegram": 11
       },
       "families": {
         "cn": {
-          "v4": 6204,
-          "v6": 3434
+          "v4": 4111,
+          "v6": 1310
         },
         "netflix": {
           "v4": 16,
@@ -1627,12 +1627,12 @@
     "failed": 0
   },
   "dat_tests": {
-    "pass": 100,
+    "pass": 108,
     "fail": 0
   },
   "tests": {
-    "pass": 137,
+    "pass": 153,
     "fail": 0
   },
-  "artifacts_sha256": "708585b5e1c1a81eee1c82f60bbf6489cc4138355e88a9c76624b72f8a516ee3"
+  "artifacts_sha256": "305b9e510fa547a51c9234e233c5c0d71083a19f5aa7435fad357ad0df06066b"
 }

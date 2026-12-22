@@ -8,6 +8,15 @@ DOMAIN-SUFFIX,cloudflarestorage.com
 DOMAIN-SUFFIX,cdnjs.cloudflare.com
 DOMAIN-SUFFIX,ldstatic.com
 
+# AI 周边风控 / 验证 / 遥测 / 客服基础设施
+DOMAIN-SUFFIX,arkoselabs.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,sift.com
+DOMAIN-SUFFIX,siftscience.com
+
 # Apple Intelligence / Private Relay 协同中继
 DOMAIN-SUFFIX,apple-relay.cloudflare.com
 DOMAIN-SUFFIX,apple-relay.fastly-edge.com
