@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:12:32.142Z",
+  "generated_at": "2026-12-25T06:08:05.663Z",
   "sing_box": "sing-box version 1.14.10",
   "rule_sets": {
     "cn-domains": {
@@ -1034,18 +1034,18 @@
         {
           "ref": "local:force-direct",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "c026d6278cf10bc141e75be41798c4b1fccc3566a7d81f7f47669deeb67c1e4a",
+          "upstream_sha256": "1673af9906f63c0ea5630243278aba8ae6ded8f85a4a3ed61f94a14e537fa062",
           "counts": {
             "domain": 0,
-            "domain_suffix": 5,
+            "domain_suffix": 6,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 1591,
-      "total": 1482,
+      "raw_total": 1592,
+      "total": 1483,
       "optimization": {
         "denied_entries": 106,
         "excluded_domains": 0,
@@ -1054,10 +1054,10 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 1481,
+        "domain_suffix": 1482,
         "domain_keyword": 1
       },
-      "srs_sha256": "e4dea6959c663e78ba1d7ff9ead8ed1e766abcae592c88b400c5688ca7b49da6",
+      "srs_sha256": "9f0cc489113461d380dd87e775aa061a1fe1a8b23a224399146e4c4383e25d9e",
       "srs_bytes": 9730
     },
     "force-proxy": {
@@ -1089,31 +1089,31 @@
         {
           "ref": "local:force-proxy",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "48df11ef8b200e066d62d88636622aef1daec608503c66f4e7aea4f382fbc20f",
+          "upstream_sha256": "2726c58d3801541f4de48e99b5442017014728b30d02955814c3452b98f0391f",
           "counts": {
             "domain": 2,
-            "domain_suffix": 51,
+            "domain_suffix": 56,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 4561,
-      "total": 4537,
+      "raw_total": 4566,
+      "total": 4541,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
         "protected_kept": 0,
-        "pruned_domains": 24,
+        "pruned_domains": 25,
         "aggregated_cidrs": 0
       },
       "counts": {
         "domain": 5,
-        "domain_suffix": 4532
+        "domain_suffix": 4536
       },
-      "srs_sha256": "401062e4dbabb83c56bbcf50c2eb1b8ce591b7051d57d0ebaa37b3980f385afb",
-      "srs_bytes": 29387
+      "srs_sha256": "eda58a4d5388ab5e830f2b940050fa4b7fac9d6de050baf9188cf4e89e029d61",
+      "srs_bytes": 29401
     },
     "direct-extra": {
       "sources": [
@@ -1204,9 +1204,9 @@
         {
           "ref": "local:direct-extra",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "93c67f2887aa55567c116e039cf4940ad922c6283143bf5c7983b73fd68f8c3d",
+          "upstream_sha256": "23186bd48e04e50ffa495aa7ffa51f0da5979ffd21e43253611a2e61e3f85479",
           "counts": {
-            "domain": 1,
+            "domain": 2,
             "domain_suffix": 31,
             "domain_keyword": 0,
             "domain_regex": 0,
@@ -1214,8 +1214,8 @@
           }
         }
       ],
-      "raw_total": 1278,
-      "total": 566,
+      "raw_total": 1279,
+      "total": 567,
       "optimization": {
         "denied_entries": 23,
         "excluded_domains": 0,
@@ -1224,11 +1224,11 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain": 304,
+        "domain": 305,
         "domain_suffix": 262
       },
-      "srs_sha256": "e35dff61057dc84c437cd1a109ae3d83df46eaeacea1dc6735c25cd276f0ae09",
-      "srs_bytes": 4997
+      "srs_sha256": "69c487910a8b017f5ff39d489118b2518dd7ab8e5ae8a693d010c3fedaddf07e",
+      "srs_bytes": 4984
     },
     "fakeip-filter": {
       "sources": [
@@ -1431,10 +1431,10 @@
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "4ceee0e1c2b10f6266a6cf23079fb1fbe638260a6322d39d65902898d1151f33",
-      "bytes": 2240277,
+      "sha256": "55fa624bb4699e99879f9e7100c69d3120a772b5683d34ab2d74c3d94d813a79",
+      "bytes": 2240387,
       "entries": 30,
-      "domains": 124458,
+      "domains": 124464,
       "keys": {
         "cn": 110049,
         "private": 25,
@@ -1458,9 +1458,9 @@
         "apple": 1564,
         "microsoft": 618,
         "google": 543,
-        "force-direct": 1482,
-        "force-proxy": 4537,
-        "direct-extra": 566,
+        "force-direct": 1483,
+        "force-proxy": 4541,
+        "direct-extra": 567,
         "fakeip-filter": 59,
         "encrypted-dns": 3570,
         "ld-ecmp-cdn": 69,
@@ -1563,16 +1563,16 @@
           "domain_keyword": 5
         },
         "force-direct": {
-          "domain_suffix": 1481,
+          "domain_suffix": 1482,
           "domain_keyword": 1
         },
         "force-proxy": {
-          "domain_suffix": 4532,
+          "domain_suffix": 4536,
           "domain": 5
         },
         "direct-extra": {
           "domain_suffix": 262,
-          "domain": 304
+          "domain": 305
         },
         "fakeip-filter": {
           "domain_suffix": 56,
@@ -1627,12 +1627,12 @@
     "failed": 0
   },
   "dat_tests": {
-    "pass": 108,
+    "pass": 117,
     "fail": 0
   },
   "tests": {
-    "pass": 153,
+    "pass": 170,
     "fail": 0
   },
-  "artifacts_sha256": "305b9e510fa547a51c9234e233c5c0d71083a19f5aa7435fad357ad0df06066b"
+  "artifacts_sha256": "ae4f4812264a56d39a3c84b771fd6be46d4ca14008e8c13abd853a1659f010ac"
 }

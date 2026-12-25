@@ -86,7 +86,16 @@
     { "key": "force-proxy", "domain": "hcaptcha.com", "expect": "in" },
     { "key": "force-proxy", "domain": "statsigapi.net", "expect": "in" },
     { "key": "force-proxy", "domain": "sift.com", "expect": "in" },
-    { "key": "force-proxy", "domain": "siftscience.com", "expect": "in" }
+    { "key": "force-proxy", "domain": "siftscience.com", "expect": "in" },
+    { "key": "force-direct", "domain": "pttime.org", "expect": "in" },
+    { "key": "force-direct", "domain": "tracker.pttime.org", "expect": "in" },
+    { "key": "force-proxy", "domain": "image.tmdb.org", "expect": "in" },
+    { "key": "force-proxy", "domain": "www.themoviedb.org", "expect": "in" },
+    { "key": "force-proxy", "domain": "webservice.fanart.tv", "expect": "in" },
+    { "key": "force-proxy", "domain": "assets.fanart.tv", "expect": "in" },
+    { "key": "force-proxy", "domain": "api.trakt.tv", "expect": "in" },
+    { "key": "force-proxy", "domain": "api.opensubtitles.com", "expect": "in" },
+    { "key": "direct-extra", "domain": "audio-ssl.itunes.apple.com", "expect": "in" }
   ],
   "geoip_keys": [
     { "key": "cn", "min": 4000 },

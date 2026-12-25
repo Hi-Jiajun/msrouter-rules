@@ -449,3 +449,44 @@ test('unit: curl writes atomically via tmp+rename, cleans tmp on failure, and de
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('contract: Wave 2A PT direct alignment, MoviePilot metadata force-proxy & Apple Music audio-ssl direct-extra', () => {
+  const forceDirect = loadDistRule('force-direct');
+  const forceProxy = loadDistRule('force-proxy');
+  const directExtra = loadDistRule('direct-extra');
+  const cn = loadDistRule('cn-domains');
+  const siteMap = new Map(decodeGeoSiteList(fs.readFileSync(path.join(DIST, 'geosite.dat'))).map(e => [e.countryCode, e.domains]));
+
+  // 1) PT direct alignment with Landscape Flow 5 index=505 (WAN2 single-line)
+  for (const ptDom of ['pttime.org', 'tracker.pttime.org']) {
+    assert.equal(matchesDomainSets(ptDom, [forceDirect], true), true, `${ptDom} must match force-direct`);
+    assert.equal(matchesDomainSets(ptDom, [forceProxy], true), false, `${ptDom} must not match force-proxy`);
+    assert.equal(matchDomain(ptDom, siteMap.get('force-direct') || []), true, `${ptDom} must match geosite:force-direct`);
+    assert.equal(matchDomain(ptDom, siteMap.get('force-proxy') || []), false, `${ptDom} must not match geosite:force-proxy`);
+  }
+
+  // 2) MoviePilot scraping & artwork metadata domains in force-proxy (eliminating Stage 4 800ms cold probe)
+  const moviePilotDomains = [
+    'image.tmdb.org',
+    'www.themoviedb.org',
+    'api.themoviedb.org',
+    'webservice.fanart.tv',
+    'assets.fanart.tv',
+    'api.trakt.tv',
+    'api.opensubtitles.com',
+  ];
+  for (const mpDom of moviePilotDomains) {
+    assert.equal(matchesDomainSets(mpDom, [forceProxy], true), true, `${mpDom} must match force-proxy`);
+    assert.equal(matchesDomainSets(mpDom, [cn], true), false, `${mpDom} must not match cn-domains`);
+    assert.equal(matchesDomainSets(mpDom, [forceDirect, directExtra], true), false, `${mpDom} must not be shadowed by Stage 2a direct`);
+    assert.equal(matchDomain(mpDom, siteMap.get('force-proxy') || []), true, `${mpDom} must match geosite:force-proxy`);
+  }
+
+  // 3) Apple Music static audio stream CDN direct-extra (while preserving US interactive APIs on proxy)
+  assert.equal(matchesDomainSets('audio-ssl.itunes.apple.com', [directExtra], true), true);
+  assert.equal(matchesDomainSets('audio-ssl.itunes.apple.com', [forceProxy], true), false);
+  assert.equal(matchDomain('audio-ssl.itunes.apple.com', siteMap.get('direct-extra') || []), true);
+  for (const keepProxy of ['music.apple.com', 'amp-api.music.apple.com', 'np-edge.itunes.apple.com', 'play-edge.itunes.apple.com']) {
+    assert.equal(matchesDomainSets(keepProxy, [directExtra], true), false, `${keepProxy} must remain excluded from direct-extra`);
+  }
+});

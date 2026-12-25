@@ -763,5 +763,90 @@
     "domain": "sift.com",
     "set": "cn-domains",
     "expect": "out"
+  },
+  {
+    "domain": "pttime.org",
+    "set": "force-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "tracker.pttime.org",
+    "set": "force-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "pttime.org",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "tracker.pttime.org",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "image.tmdb.org",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "www.themoviedb.org",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "webservice.fanart.tv",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "assets.fanart.tv",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "api.trakt.tv",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "api.opensubtitles.com",
+    "set": "force-proxy",
+    "expect": "in"
+  },
+  {
+    "domain": "image.tmdb.org",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "www.themoviedb.org",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "webservice.fanart.tv",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "api.trakt.tv",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "api.opensubtitles.com",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "audio-ssl.itunes.apple.com",
+    "set": "direct-extra",
+    "expect": "in"
+  },
+  {
+    "domain": "audio-ssl.itunes.apple.com",
+    "set": "force-proxy",
+    "expect": "out"
   }
 ]

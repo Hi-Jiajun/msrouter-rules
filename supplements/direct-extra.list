@@ -9,6 +9,7 @@ DOMAIN-SUFFIX,updates-http.cdn-apple.com
 DOMAIN-SUFFIX,swcdn.apple.com
 DOMAIN-SUFFIX,osxapps.itunes.apple.com
 DOMAIN-SUFFIX,iosapps.itunes.apple.com
+DOMAIN,audio-ssl.itunes.apple.com
 
 # Apple Maps / 定位国内高德调度入口
 DOMAIN,dispatcher.is.autonavi.com

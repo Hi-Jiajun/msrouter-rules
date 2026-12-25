@@ -12,3 +12,6 @@ DOMAIN-SUFFIX,ollama.ai
 
 # 阿里系国内应用分发 / 安全组件 CDN
 DOMAIN-SUFFIX,aliapp.org
+
+# PT 站点直连（与 Landscape Flow 5 index=505 WAN2 单线锁流对齐，防止落入 Stage 4 FakeIP 走代理触发账号风控）
+DOMAIN-SUFFIX,pttime.org
