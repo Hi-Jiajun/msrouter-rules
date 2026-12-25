@@ -765,6 +765,16 @@
     "expect": "out"
   },
   {
+    "domain": "m-team.cc",
+    "set": "force-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "m-team.io",
+    "set": "force-direct",
+    "expect": "in"
+  },
+  {
     "domain": "pttime.org",
     "set": "force-direct",
     "expect": "in"
@@ -773,16 +783,6 @@
     "domain": "tracker.pttime.org",
     "set": "force-direct",
     "expect": "in"
-  },
-  {
-    "domain": "pttime.org",
-    "set": "force-proxy",
-    "expect": "out"
-  },
-  {
-    "domain": "tracker.pttime.org",
-    "set": "force-proxy",
-    "expect": "out"
   },
   {
     "domain": "pttime.fun",
@@ -793,6 +793,56 @@
     "domain": "www.pttime.fun",
     "set": "force-direct",
     "expect": "in"
+  },
+  {
+    "domain": "m-team.cc",
+    "set": "ld-wan2-bulk",
+    "expect": "in"
+  },
+  {
+    "domain": "m-team.io",
+    "set": "ld-wan2-bulk",
+    "expect": "in"
+  },
+  {
+    "domain": "pttime.org",
+    "set": "ld-wan2-bulk",
+    "expect": "in"
+  },
+  {
+    "domain": "tracker.pttime.org",
+    "set": "ld-wan2-bulk",
+    "expect": "in"
+  },
+  {
+    "domain": "pttime.fun",
+    "set": "ld-wan2-bulk",
+    "expect": "in"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "ld-wan2-bulk",
+    "expect": "in"
+  },
+  {
+    "domain": "m-team.cc",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "m-team.io",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.org",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "tracker.pttime.org",
+    "set": "force-proxy",
+    "expect": "out"
   },
   {
     "domain": "pttime.fun",
@@ -815,6 +865,26 @@
     "expect": "out"
   },
   {
+    "domain": "m-team.cc",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "m-team.io",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.org",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "tracker.pttime.org",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
     "domain": "pttime.fun",
     "set": "ld-ecmp-cdn",
     "expect": "out"
@@ -825,13 +895,23 @@
     "expect": "out"
   },
   {
-    "domain": "pttime.fun",
-    "set": "ld-wan2-bulk",
+    "domain": "m-team.cc",
+    "set": "ld-nat1-direct",
     "expect": "out"
   },
   {
-    "domain": "www.pttime.fun",
-    "set": "ld-wan2-bulk",
+    "domain": "m-team.io",
+    "set": "ld-nat1-direct",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.org",
+    "set": "ld-nat1-direct",
+    "expect": "out"
+  },
+  {
+    "domain": "tracker.pttime.org",
+    "set": "ld-nat1-direct",
     "expect": "out"
   },
   {

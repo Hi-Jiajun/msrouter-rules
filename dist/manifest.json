@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T10:32:36.872Z",
+  "generated_at": "2026-12-25T15:07:57.358Z",
   "sing_box": "sing-box version 1.14.10",
   "rule_sets": {
     "cn-domains": {
@@ -1034,10 +1034,22 @@
         {
           "ref": "local:force-direct",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "6ce52671cd80d622ec8c9733e39e8047fd7d84785ed96f706769e585d0bca9f5",
+          "upstream_sha256": "0cdb19d868f605cef8f1d1d114708aadb8f5f840f5e2a8f546538cf9c5fca024",
           "counts": {
             "domain": 0,
-            "domain_suffix": 7,
+            "domain_suffix": 5,
+            "domain_keyword": 0,
+            "domain_regex": 0,
+            "ip_cidr": 0
+          }
+        },
+        {
+          "ref": "local:pt-direct",
+          "url": "file://supplements/{cat}.list",
+          "upstream_sha256": "61e410f18b8fc96ac99f6e7f323fc3f5e5bd3ea1951b0bf7ff6516fe73e10e07",
+          "counts": {
+            "domain": 0,
+            "domain_suffix": 4,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
@@ -1359,10 +1371,22 @@
             "domain_regex": 0,
             "ip_cidr": 0
           }
+        },
+        {
+          "ref": "local:pt-direct",
+          "url": "file://supplements/{cat}.list",
+          "upstream_sha256": "61e410f18b8fc96ac99f6e7f323fc3f5e5bd3ea1951b0bf7ff6516fe73e10e07",
+          "counts": {
+            "domain": 0,
+            "domain_suffix": 4,
+            "domain_keyword": 0,
+            "domain_regex": 0,
+            "ip_cidr": 0
+          }
         }
       ],
-      "raw_total": 26,
-      "total": 26,
+      "raw_total": 30,
+      "total": 30,
       "optimization": {
         "denied_entries": 0,
         "excluded_domains": 0,
@@ -1371,10 +1395,10 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 26
+        "domain_suffix": 30
       },
-      "srs_sha256": "6490619d4c60979a76f8f981f3aadaad6d444a91b255631f49e0dfab9dd21788",
-      "srs_bytes": 264
+      "srs_sha256": "ea877b7da103fb243606a5f6293e96b1b9d8f0ca987380cc371f6736ff0a26ae",
+      "srs_bytes": 306
     },
     "ld-nat1-direct": {
       "sources": [
@@ -1415,7 +1439,7 @@
       "checked": true,
       "ld_sets": 3,
       "proxy_sets": 18,
-      "checked_entries": 109,
+      "checked_entries": 113,
       "checked_proxy_keywords": 21,
       "audited_shared_cdn_bypassed": 7,
       "conflicts": 0
@@ -1424,17 +1448,17 @@
       "checked": true,
       "ld_sets": 3,
       "checked_pairs": 3,
-      "checked_entries": 109,
+      "checked_entries": 113,
       "conflicts": 0
     }
   },
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "95ec324f060eefb1bf00209327e2d7de8253aa95a9205c74f1f27bac0940cbe5",
-      "bytes": 2240403,
+      "sha256": "e19f6ae66b6d3e7525742548215caea2ca9fd68da78d2a0304dbc64d107ec29e",
+      "bytes": 2240465,
       "entries": 30,
-      "domains": 124465,
+      "domains": 124469,
       "keys": {
         "cn": 110049,
         "private": 25,
@@ -1464,7 +1488,7 @@
         "fakeip-filter": 59,
         "encrypted-dns": 3570,
         "ld-ecmp-cdn": 69,
-        "ld-wan2-bulk": 26,
+        "ld-wan2-bulk": 30,
         "ld-nat1-direct": 14
       },
       "by_type": {
@@ -1586,7 +1610,7 @@
           "domain_suffix": 69
         },
         "ld-wan2-bulk": {
-          "domain_suffix": 26
+          "domain_suffix": 30
         },
         "ld-nat1-direct": {
           "domain_suffix": 14
@@ -1627,12 +1651,12 @@
     "failed": 0
   },
   "dat_tests": {
-    "pass": 129,
+    "pass": 147,
     "fail": 0
   },
   "tests": {
-    "pass": 182,
+    "pass": 198,
     "fail": 0
   },
-  "artifacts_sha256": "687628e6dbfbd451eded357dfcfb04173cd472541edac8172b8896d21ee62259"
+  "artifacts_sha256": "19a30debca57e089d48e68da1f052f991bcaaf4ff4635b99c4c7c5e9cf600ac3"
 }

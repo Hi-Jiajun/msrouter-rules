@@ -1,0 +1,6 @@
+# PT 站点单处真源（同时注入 force-direct 强制直连与 ld-wan2-bulk 锁定单线 WAN2 Flow 4）
+# 新增任何公共 PT 站点只需在此文件加一行，自动同步 OxiDNS 直连与 Landscape 单线防多 IP 风控
+DOMAIN-SUFFIX,m-team.cc
+DOMAIN-SUFFIX,m-team.io
+DOMAIN-SUFFIX,pttime.org
+DOMAIN-SUFFIX,pttime.fun

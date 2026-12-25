@@ -13,7 +13,4 @@ DOMAIN-SUFFIX,ollama.ai
 # 阿里系国内应用分发 / 安全组件 CDN
 DOMAIN-SUFFIX,aliapp.org
 
-# PT 站点直连（与 Landscape Flow 5 index=505 WAN2 单线锁流对齐，防止落入 Stage 4 FakeIP 走代理触发账号风控）
-DOMAIN-SUFFIX,pttime.org
-# 覆盖 PTTime 站方签发的 Tracker 域 www.pttime.fun，与 Flow 5 index=505 单线防风控对齐
-DOMAIN-SUFFIX,pttime.fun
+# PT 站点已收敛至唯一单处真源 supplements/pt-direct.list（同时注入 force-direct 与 ld-wan2-bulk）

@@ -209,7 +209,8 @@
     "force-direct": {
       "union": [
         "aethersailor:Custom_Direct",
-        "local:force-direct"
+        "local:force-direct",
+        "local:pt-direct"
       ],
       "deny": [
         "akamaized.net",
@@ -314,7 +315,10 @@
       "take": "local:ld-ecmp-cdn"
     },
     "ld-wan2-bulk": {
-      "take": "local:ld-wan2-bulk"
+      "union": [
+        "local:ld-wan2-bulk",
+        "local:pt-direct"
+      ]
     },
     "ld-nat1-direct": {
       "take": "local:ld-nat1-direct"

@@ -455,25 +455,29 @@ test('contract: Wave 2A PT direct alignment, MoviePilot metadata force-proxy & A
   const forceProxy = loadDistRule('force-proxy');
   const directExtra = loadDistRule('direct-extra');
   const cn = loadDistRule('cn-domains');
-  const ldSets = [
+  const ldWan2 = loadDistRule('ld-wan2-bulk');
+  const otherLdSets = [
     ['ld-ecmp-cdn', loadDistRule('ld-ecmp-cdn')],
-    ['ld-wan2-bulk', loadDistRule('ld-wan2-bulk')],
     ['ld-nat1-direct', loadDistRule('ld-nat1-direct')],
   ];
   const siteMap = new Map(decodeGeoSiteList(fs.readFileSync(path.join(DIST, 'geosite.dat'))).map(e => [e.countryCode, e.domains]));
 
-  // 1) PT direct alignment with Landscape Flow 5 index=505 (WAN2 single-line)
-  for (const ptDom of ['pttime.org', 'tracker.pttime.org', 'pttime.fun', 'www.pttime.fun']) {
+  // 1) PT single-source alignment (supplements/pt-direct.list -> force-direct & ld-wan2-bulk)
+  for (const ptDom of ['m-team.cc', 'm-team.io', 'pttime.org', 'tracker.pttime.org', 'pttime.fun', 'www.pttime.fun']) {
     assert.equal(matchesDomainSets(ptDom, [forceDirect], true), true, `${ptDom} must match force-direct`);
+    assert.equal(matchesDomainSets(ptDom, [ldWan2], true), true, `${ptDom} must match ld-wan2-bulk`);
     assert.equal(matchesDomainSets(ptDom, [forceProxy], true), false, `${ptDom} must not match force-proxy`);
-    assert.equal(matchesDomainSets(ptDom, [cn], true), false, `${ptDom} must not match cn-domains`);
     assert.equal(matchDomain(ptDom, siteMap.get('force-direct') || []), true, `${ptDom} must match geosite:force-direct`);
+    assert.equal(matchDomain(ptDom, siteMap.get('ld-wan2-bulk') || []), true, `${ptDom} must match geosite:ld-wan2-bulk`);
     assert.equal(matchDomain(ptDom, siteMap.get('force-proxy') || []), false, `${ptDom} must not match geosite:force-proxy`);
-    assert.equal(matchDomain(ptDom, siteMap.get('cn') || []), false, `${ptDom} must not match geosite:cn`);
-    for (const [ldTag, ldSet] of ldSets) {
+    for (const [ldTag, ldSet] of otherLdSets) {
       assert.equal(matchesDomainSets(ptDom, [ldSet], true), false, `${ptDom} must not match ${ldTag}`);
       assert.equal(matchDomain(ptDom, siteMap.get(ldTag) || []), false, `${ptDom} must not match geosite:${ldTag}`);
     }
+  }
+  for (const ptTimeDom of ['pttime.org', 'tracker.pttime.org', 'pttime.fun', 'www.pttime.fun']) {
+    assert.equal(matchesDomainSets(ptTimeDom, [cn], true), false, `${ptTimeDom} must not match cn-domains`);
+    assert.equal(matchDomain(ptTimeDom, siteMap.get('cn') || []), false, `${ptTimeDom} must not match geosite:cn`);
   }
 
   // 2) MoviePilot scraping & artwork metadata domains in force-proxy (eliminating Stage 4 800ms cold probe)
