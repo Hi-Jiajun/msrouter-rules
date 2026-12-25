@@ -785,6 +785,66 @@
     "expect": "out"
   },
   {
+    "domain": "pttime.fun",
+    "set": "force-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "force-direct",
+    "expect": "in"
+  },
+  {
+    "domain": "pttime.fun",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "force-proxy",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.fun",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "cn-domains",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.fun",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "ld-ecmp-cdn",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.fun",
+    "set": "ld-wan2-bulk",
+    "expect": "out"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "ld-wan2-bulk",
+    "expect": "out"
+  },
+  {
+    "domain": "pttime.fun",
+    "set": "ld-nat1-direct",
+    "expect": "out"
+  },
+  {
+    "domain": "www.pttime.fun",
+    "set": "ld-nat1-direct",
+    "expect": "out"
+  },
+  {
     "domain": "image.tmdb.org",
     "set": "force-proxy",
     "expect": "in"

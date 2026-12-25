@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:08:05.663Z",
+  "generated_at": "2026-12-25T10:32:36.872Z",
   "sing_box": "sing-box version 1.14.10",
   "rule_sets": {
     "cn-domains": {
@@ -1034,18 +1034,18 @@
         {
           "ref": "local:force-direct",
           "url": "file://supplements/{cat}.list",
-          "upstream_sha256": "1673af9906f63c0ea5630243278aba8ae6ded8f85a4a3ed61f94a14e537fa062",
+          "upstream_sha256": "6ce52671cd80d622ec8c9733e39e8047fd7d84785ed96f706769e585d0bca9f5",
           "counts": {
             "domain": 0,
-            "domain_suffix": 6,
+            "domain_suffix": 7,
             "domain_keyword": 0,
             "domain_regex": 0,
             "ip_cidr": 0
           }
         }
       ],
-      "raw_total": 1592,
-      "total": 1483,
+      "raw_total": 1593,
+      "total": 1484,
       "optimization": {
         "denied_entries": 106,
         "excluded_domains": 0,
@@ -1054,11 +1054,11 @@
         "aggregated_cidrs": 0
       },
       "counts": {
-        "domain_suffix": 1482,
+        "domain_suffix": 1483,
         "domain_keyword": 1
       },
-      "srs_sha256": "9f0cc489113461d380dd87e775aa061a1fe1a8b23a224399146e4c4383e25d9e",
-      "srs_bytes": 9730
+      "srs_sha256": "60d124485d6f7a070e91c714b0f9e47076111494a707dd4d78c969a4a305ff75",
+      "srs_bytes": 9766
     },
     "force-proxy": {
       "sources": [
@@ -1431,10 +1431,10 @@
   "dat": {
     "geosite": {
       "file": "geosite.dat",
-      "sha256": "55fa624bb4699e99879f9e7100c69d3120a772b5683d34ab2d74c3d94d813a79",
-      "bytes": 2240387,
+      "sha256": "95ec324f060eefb1bf00209327e2d7de8253aa95a9205c74f1f27bac0940cbe5",
+      "bytes": 2240403,
       "entries": 30,
-      "domains": 124464,
+      "domains": 124465,
       "keys": {
         "cn": 110049,
         "private": 25,
@@ -1458,7 +1458,7 @@
         "apple": 1564,
         "microsoft": 618,
         "google": 543,
-        "force-direct": 1483,
+        "force-direct": 1484,
         "force-proxy": 4541,
         "direct-extra": 567,
         "fakeip-filter": 59,
@@ -1563,7 +1563,7 @@
           "domain_keyword": 5
         },
         "force-direct": {
-          "domain_suffix": 1482,
+          "domain_suffix": 1483,
           "domain_keyword": 1
         },
         "force-proxy": {
@@ -1627,12 +1627,12 @@
     "failed": 0
   },
   "dat_tests": {
-    "pass": 117,
+    "pass": 129,
     "fail": 0
   },
   "tests": {
-    "pass": 170,
+    "pass": 182,
     "fail": 0
   },
-  "artifacts_sha256": "ae4f4812264a56d39a3c84b771fd6be46d4ca14008e8c13abd853a1659f010ac"
+  "artifacts_sha256": "687628e6dbfbd451eded357dfcfb04173cd472541edac8172b8896d21ee62259"
 }
