@@ -988,5 +988,15 @@
     "domain": "audio-ssl.itunes.apple.com",
     "set": "force-proxy",
     "expect": "out"
+  },
+  {
+    "domain": "productionresultssa0.blob.core.windows.net",
+    "set": "github",
+    "expect": "in"
+  },
+  {
+    "domain": "productionresultssa19.blob.core.windows.net",
+    "set": "github",
+    "expect": "in"
   }
 ]

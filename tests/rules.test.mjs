@@ -10,6 +10,7 @@ import {
   pruneDomains,
   aggregateCidrs,
   stripInlineComment,
+  parseClashPayloadText,
   parseClashListText,
   computeArtifactsHash,
 } from '../tools/build.mjs';
@@ -188,12 +189,80 @@ test('unit: stripInlineComment & parseClashListText strip trailing # comments cl
   const parsed = parseClashListText([
     '# header',
     'DOMAIN,exact.example.com # exact note',
-    'DOMAIN-SUFFIX,suffix.example.org # suffix note',
-    'DOMAIN-KEYWORD,mykw # kw note',
+    'DOMAIN,"quoted.example.com" # double quoted',
+    "DOMAIN-SUFFIX,'suffix.example.org' # single quoted",
+    'DOMAIN-KEYWORD,"mykw" # kw note',
   ].join('\n'));
-  assert.deepEqual([...parsed.domain], ['exact.example.com']);
+  assert.deepEqual([...parsed.domain], ['exact.example.com', 'quoted.example.com']);
   assert.deepEqual([...parsed.domain_suffix], ['suffix.example.org']);
   assert.deepEqual([...parsed.domain_keyword], ['mykw']);
+  assert.throws(
+    () => parseClashListText('DOMAIN,"unclosed.example.com'),
+    /第 1 行.*unclosed\.example\.com/,
+  );
+  assert.throws(
+    () => parseClashListText("DOMAIN-KEYWORD,'bad kw'"),
+    /第 1 行.*关键字非法/,
+  );
+});
+
+test('unit: parseClashPayloadText strips paired quotes, prefixes, comments and fails closed on malformed domains', () => {
+  const parsed = parseClashPayloadText([
+    '---',
+    'payload:',
+    '# full line comment',
+    "  - '+.github.com' # single-quoted wildcard",
+    '  - "+.x.ai" # double-quoted wildcard',
+    '  - +.example.org',
+    '  - *.wild.example',
+    '  - .dot.example',
+    '  - exact.example.net',
+    "  - '+.XN--NGSTR-LRA8J.COM'\r",
+  ].join('\n'));
+  assert.equal(parsed.domain.size, 0);
+  assert.equal(parsed.domain_keyword.size, 0);
+  assert.deepEqual([...parsed.domain_suffix], [
+    'github.com',
+    'x.ai',
+    'example.org',
+    'wild.example',
+    'dot.example',
+    'exact.example.net',
+    'xn--ngstr-lra8j.com',
+  ]);
+
+  const invalidCases = [
+    ["  - '+.github.com", /第 1 行.*引号未闭合/],
+    ['  - "+.x.ai', /第 1 行.*引号未闭合/],
+    ["  - '+.x.ai\"", /第 1 行.*引号未闭合/],
+    ['  - +.x.ai"', /第 1 行.*孤立结尾引号/],
+    ["  - '+.bad\"host.com'", /第 1 行.*域名非法/],
+    ['  - "+.bad\'host.com"', /第 1 行.*域名非法/],
+    ['  - ""', /第 1 行.*引号内为空/],
+    ["  - ''", /第 1 行.*引号内为空/],
+    ['  - "+.+.example.com"', /第 1 行.*域名非法/],
+    ['  - "+..example.com"', /第 1 行.*域名非法/],
+    ['  - "+.bad*.example.com"', /第 1 行.*域名非法/],
+    ['  - "+.bad host.com"', /第 1 行.*域名非法/],
+    ['  - " +.github.com "', /第 1 行.*域名非法/],
+    ['  - "+.bad\x07host.com"', /第 1 行.*域名非法/],
+    ['  - "+.bad_host.com"', /第 1 行.*域名非法/],
+    ['  - "+.-bad.com"', /第 1 行.*域名非法/],
+    ['  - "+.bad..com"', /第 1 行.*域名非法/],
+    ['  - "+."', /第 1 行.*域名非法/],
+    ['  - "-"', /第 1 行.*域名非法/],
+  ];
+  for (const [badLine, pattern] of invalidCases) {
+    assert.throws(
+      () => parseClashPayloadText(badLine),
+      pattern,
+      `expected fail-closed throw for ${JSON.stringify(badLine)}`,
+    );
+  }
+  assert.throws(
+    () => parseClashPayloadText("payload:\n  - '+.ok.com'\n  - \"+.broken"),
+    /第 3 行.*\+\.broken/,
+  );
 });
 
 test('contract: Phase A dual-region Apple, APNs/NTP fakeip-filter, encrypted-dns precision & 48h public backflow', () => {

@@ -22,6 +22,8 @@
     { "key": "cn", "domain": "aka.ms", "expect": "out" },
     { "key": "cn", "domain": "stripe.com", "expect": "out" },
     { "key": "github", "domain": "github.com", "expect": "in" },
+    { "key": "github", "domain": "productionresultssa0.blob.core.windows.net", "expect": "in" },
+    { "key": "github", "domain": "productionresultssa19.blob.core.windows.net", "expect": "in" },
     { "key": "netflix", "domain": "netflix.com", "expect": "in" },
     { "key": "ai", "domain": "models.dev", "expect": "in" },
     { "key": "force-proxy", "domain": "challenges.cloudflare.com", "expect": "in" },

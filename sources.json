@@ -167,7 +167,8 @@
     "github": {
       "union": [
         "senshinya:GitHub",
-        "meta:github"
+        "meta:github",
+        "local:github"
       ]
     },
     "spotify": {

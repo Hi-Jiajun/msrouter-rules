@@ -236,17 +236,87 @@ export function stripInlineComment(line) {
   return l;
 }
 
+const DOMAIN_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+const FORBIDDEN_KEYWORD_RE = /['"\s\u0000-\u001f\u007f]/;
+
+/** Unquote a single matching outer pair of `'...'` or `"..."`, failing closed on malformed quotes. */
+function unquoteClashValue(raw, label, lineNo, rawLine) {
+  const val = String(raw);
+  if (!val) {
+    throw new Error(`${label} 第 ${lineNo} 行为空值: ${JSON.stringify(rawLine)}`);
+  }
+  const first = val[0];
+  const last = val[val.length - 1];
+  if (first === "'" || first === '"') {
+    if (val.length < 2 || last !== first) {
+      throw new Error(`${label} 第 ${lineNo} 行引号未闭合或不成对: ${JSON.stringify(rawLine)}`);
+    }
+    const inner = val.slice(1, -1);
+    if (!inner) {
+      throw new Error(`${label} 第 ${lineNo} 行引号内为空: ${JSON.stringify(rawLine)}`);
+    }
+    return inner;
+  }
+  if (last === "'" || last === '"') {
+    throw new Error(`${label} 第 ${lineNo} 行存在孤立结尾引号: ${JSON.stringify(rawLine)}`);
+  }
+  return val;
+}
+
+/** Strip at most one leading `+.`, `*.`, or `.` prefix, lowercase, and validate hostname fail-closed. */
+function normalizeClashDomain(raw, label, lineNo, rawLine) {
+  const unquoted = unquoteClashValue(raw, label, lineNo, rawLine);
+  const domain = unquoted.replace(/^(?:\+\.|\*\.|\.)/, '').toLowerCase();
+  if (
+    !domain
+    || domain.length > 253
+    || /['"+*\s\u0000-\u001f\u007f]/.test(domain)
+    || !DOMAIN_RE.test(domain)
+  ) {
+    throw new Error(`${label} 第 ${lineNo} 行域名非法（解析结果 ${JSON.stringify(domain)}）: ${JSON.stringify(rawLine)}`);
+  }
+  return domain;
+}
+
+/** Parse Clash payload YAML list text with paired-quote stripping and fail-closed domain validation. */
+export function parseClashPayloadText(text) {
+  const out = blank();
+  const lines = String(text || '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
+    const lineNo = i + 1;
+    const l = stripInlineComment(rawLine);
+    if (!l || l === 'payload:' || l === '---') continue;
+    const item = l.replace(/^-\s*/, '');
+    out.domain_suffix.add(normalizeClashDomain(item, 'clash-payload', lineNo, rawLine));
+  }
+  return out;
+}
+
 /** Parse Clash rule list text (DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD) with inline comment stripping. */
 export function parseClashListText(text) {
   const out = blank();
-  for (const rawLine of String(text || '').split('\n')) {
+  const lines = String(text || '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
+    const lineNo = i + 1;
     const l = stripInlineComment(rawLine);
     if (!l) continue;
-    const [kind, val] = l.split(',').map(s => s.trim());
+    const parts = l.split(',').map(s => s.trim());
+    const kind = parts[0];
+    const val = parts[1];
     if (!val) continue;
-    if (kind === 'DOMAIN') out.domain.add(strip(val));
-    else if (kind === 'DOMAIN-SUFFIX') out.domain_suffix.add(strip(val));
-    else if (kind === 'DOMAIN-KEYWORD') out.domain_keyword.add(strip(val));
+    if (kind === 'DOMAIN') {
+      out.domain.add(normalizeClashDomain(val, 'clash-list', lineNo, rawLine));
+    } else if (kind === 'DOMAIN-SUFFIX') {
+      out.domain_suffix.add(normalizeClashDomain(val, 'clash-list', lineNo, rawLine));
+    } else if (kind === 'DOMAIN-KEYWORD') {
+      const kw = unquoteClashValue(val, 'clash-list', lineNo, rawLine).toLowerCase();
+      if (!kw || FORBIDDEN_KEYWORD_RE.test(kw)) {
+        throw new Error(`clash-list 第 ${lineNo} 行关键字非法（解析结果 ${JSON.stringify(kw)}）: ${JSON.stringify(rawLine)}`);
+      }
+      out.domain_keyword.add(kw);
+    }
   }
   return out;
 }
@@ -767,16 +837,7 @@ const adapters = {
     return out;
   },
   'clash-list': (up, cat, file) => parseClashListText(fs.readFileSync(file, 'utf8')),
-  'clash-payload': (up, cat, file) => {
-    const out = blank();
-    for (const rawLine of fs.readFileSync(file, 'utf8').split('\n')) {
-      const l = stripInlineComment(rawLine);
-      if (!l || l === 'payload:') continue;
-      const v = strip(l.replace(/^-\s*/, '').replace(/^'|'$/g, ''));
-      if (v) out.domain_suffix.add(v);
-    }
-    return out;
-  },
+  'clash-payload': (up, cat, file) => parseClashPayloadText(fs.readFileSync(file, 'utf8')),
   'local': (up, cat, file) => adapters['clash-list'](up, cat, file),
   'cidr-list': (up, cat, file) => {
     const out = blank();
